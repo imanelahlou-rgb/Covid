@@ -1,0 +1,54 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX covid:   <http://ontology.eil.utoronto.ca/icity/COVID#>
+PREFIX codo:    <https://w3id.org/codo#>
+PREFIX change:  <http://ontology.eil.utoronto.ca/icity/Change/>
+PREFIX time:    <http://www.w3.org/2006/time#>
+PREFIX activity:<http://ontology.eil.utoronto.ca/icity/Activity/>
+
+INSERT {
+  ?manifestation rdf:type covid:PersonHealthStateCovid ;
+                 covid:hasState ?newState ;
+                 change:manifestationOf ?personPD ;
+                 change:existsAt ?instant .
+
+  ?instant rdf:type time:Instant ;
+           time:inXSDDate ?lastDate .
+
+  ?person covid:hasState ?newState .
+  ?newState rdf:type covid:InfectedStateAsymptomatic .
+}
+
+WHERE {
+  ?person covid:hasState ?state .
+  ?person change:manifestationOf ?personPD .
+
+  # Dernier test
+  {
+    SELECT ?person (MAX(?d) AS ?lastDate)
+    WHERE {
+      ?person covid:hasCovidTest ?t .
+      ?t activity:beginOf ?ti .
+      ?ti time:inXSDDate ?d .
+    }
+    GROUP BY ?person
+  }
+
+  ?person covid:hasCovidTest ?testLast .
+  ?testLast activity:beginOf ?tiLast .
+  ?tiLast time:inXSDDate ?lastDate .
+  ?testLast covid:hasOutcomeTest "Positive" .
+
+  FILTER NOT EXISTS { ?person codo:hasSymptom ?s }
+
+  # --- IRI stables ---
+  BIND(REPLACE(STR(?lastDate), "-", "") AS ?dateNum)
+  BIND(STRAFTER(STR(?person), "Person_") AS ?name)
+
+  BIND(IRI(CONCAT(STR(covid:), "Instant_", ?dateNum)) AS ?instant)
+  BIND(IRI(CONCAT(STR(covid:), "State_", ?name, "_InfectedStateAsymptomatic_", ?dateNum)) AS ?newState)
+  BIND(IRI(CONCAT(STR(covid:), "Manifestation_", ?name, "_InfectedStateAsymptomatic_", ?dateNum)) AS ?manifestation)
+
+  # --- Idempotence ABSOLUE ---
+  FILTER NOT EXISTS { ?manifestation ?p ?o }   # évite la recréation
+}

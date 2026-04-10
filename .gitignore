@@ -1,0 +1,7 @@
+# Local environments and generated artifacts (not pushed; regenerate locally)
+System/venv_kgqa/
+System/chroma_kgqa_persistent_fresh/
+System/dictionnaire/kg_normalized_embeddings.pkl
+.venv311/
+__pycache__/
+.pytest_cache/

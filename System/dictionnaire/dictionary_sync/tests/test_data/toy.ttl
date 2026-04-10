@@ -1,0 +1,20 @@
+@prefix ex: <http://example.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+ex:Person a owl:Class ;
+  rdfs:label "Person" ;
+  rdfs:comment "A human being" .
+
+ex:Patient a owl:Class ;
+  rdfs:subClassOf ex:Person .
+
+ex:hasSymptom a rdf:Property ;
+  rdfs:label "has symptom" ;
+  rdfs:comment "Links person to symptom" ;
+  rdfs:domain ex:Person ;
+  rdfs:range ex:Symptom .
+
+ex:Symptom a owl:Class ;
+  rdfs:label "Symptom" .

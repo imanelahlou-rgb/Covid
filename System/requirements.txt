@@ -1,0 +1,9 @@
+pytest
+chromadb
+sentence-transformers
+torch
+transformers
+scikit-learn
+numpy
+tqdm
+rdflib

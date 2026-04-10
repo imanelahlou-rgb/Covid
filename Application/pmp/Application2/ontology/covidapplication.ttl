@@ -1,0 +1,1656 @@
+@prefix : <http://ontology.eil.utoronto.ca/icity/COVID#> .
+@prefix OM: <http://ontology.eil.utoronto.ca/icity/OM> .
+@prefix WV: <http://www.wurvoc.org/vocabularies/WV> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix ns: <http://creativecommons.org/ns> .
+@prefix sf: <http://www.opengis.net/ont/sf> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix adms: <http://www.w3.org/ns/adms/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix codo: <https://w3id.org/codo#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vann: <http://purl.org/vocab/vann> .
+@prefix covid: <http://ontology.eil.utoronto.ca/icity/COVID#> .
+@prefix change: <http://ontology.eil.utoronto.ca/icity/Change/> .
+@prefix person: <http://ontology.eil.utoronto.ca/icity/Person/> .
+@prefix schema: <http://schema.org/> .
+@prefix activity: <http://ontology.eil.utoronto.ca/icity/Activity/> .
+@prefix iso21972: <http://ontology.eil.utoronto.ca/ISO21972/iso21972#> .
+@prefix temporal: <http://swrl.stanford.edu/ontologies/built-ins/3.3/temporal.owl#> .
+@prefix mereology: <http://ontology.eil.utoronto.ca/icity/Mereology/> .
+@prefix wgs84_pos: <http://www.w3.org/2003/01/geo/wgs84_pos> .
+@prefix govstat-owl: <http://ontology.eil.utoronto.ca/govstat.owl> .
+@prefix icontact-owl: <http://ontology.eil.utoronto.ca/icontact.owl#> .
+@prefix RecurringEvent: <http://ontology.eil.utoronto.ca/icity/RecurringEvent/> .
+@prefix RecurringEvent1: <http://ontology.eil.utoronto.ca/icity/RecurringEvent> .
+@prefix icity-household: <http://ontology.eil.utoronto.ca/icity/Household/> .
+@prefix gci-shelters-owl: <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl/> .
+@prefix gci-foundation-v2-owl: <http://ontology.eil.utoronto.ca/GCI/Foundation/GCI-Foundation-v2.owl/> .
+@base <http://ontology.eil.utoronto.ca/icity/COVID#> .
+
+<http://ontology.eil.utoronto.ca/icity/COVID> rdf:type owl:Ontology ;
+                                               owl:imports <http://ontology.eil.utoronto.ca/icity/Household/1.2/> .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://ontology.eil.utoronto.ca/icity/Activity/endOf
+activity:endOf rdf:type owl:AnnotationProperty .
+
+
+###  http://ontology.eil.utoronto.ca/icity/Activity/hasPrecondition
+activity:hasPrecondition rdf:type owl:AnnotationProperty .
+
+
+###  http://ontology.eil.utoronto.ca/icity/OM/hasBaseUnit
+<http://ontology.eil.utoronto.ca/icity/OM/hasBaseUnit> rdf:type owl:AnnotationProperty .
+
+
+###  http://ontology.eil.utoronto.ca/icontact.owl#hasBuilding
+icontact-owl:hasBuilding rdf:type owl:AnnotationProperty .
+
+
+###  http://schema.org/birthDate
+schema:birthDate rdf:type owl:AnnotationProperty .
+
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2002/07/owl#maxQualifiedCardinality
+owl:maxQualifiedCardinality rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2002/07/owl#qualifiedCardinality
+owl:qualifiedCardinality rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#altLabel
+<http://www.w3.org/2004/02/skos/core#altLabel> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2006/time#days
+time:days rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2006/time#hasDurationDescription
+time:hasDurationDescription rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2006/time#hasTime
+time:hasTime rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2006/time#second
+time:second rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2006/time#week
+time:week rdf:type owl:AnnotationProperty .
+
+
+###  https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/Time/TimeOntologyProperty
+<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/Time/TimeOntologyProperty> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://ontology.eil.utoronto.ca/icity/Activity/hasPrecondition
+activity:hasPrecondition rdfs:domain <http://org.semanticweb.owlapi/error#Error31> .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidOntologyProperty
+covid:CovidOntologyProperty rdf:type owl:ObjectProperty .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasBeenVaccinated
+covid:hasBeenVaccinated rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf covid:CovidOntologyProperty ;
+                        rdfs:range covid:Vaccination .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasBeginningInfection
+covid:hasBeginningInfection rdf:type owl:ObjectProperty ;
+                            rdfs:subPropertyOf time:hasBeginning ;
+                            rdfs:range time:Instant .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasContact
+covid:hasContact rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf covid:CovidOntologyProperty ;
+                 rdfs:domain person:Person ;
+                 rdfs:range covid:ContactPerson .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasContactWith
+covid:hasContactWith rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf covid:CovidOntologyProperty ;
+                     rdfs:domain covid:ContactPerson ;
+                     rdfs:range person:Person .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasCovidTest
+covid:hasCovidTest rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf covid:CovidOntologyProperty ;
+                   rdfs:domain person:Person ;
+                   rdfs:range activity:Activity .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasNextState
+covid:hasNextState rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf covid:CovidOntologyProperty ;
+                   rdfs:domain activity:State ;
+                   rdfs:range activity:State .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasResult
+covid:hasResult rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf covid:CovidOntologyProperty ;
+                rdfs:domain covid:CovidTest ;
+                rdfs:range covid:OutcomeTest .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasState
+covid:hasState rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf covid:CovidOntologyProperty ;
+               rdfs:domain person:Person ;
+               rdfs:range covid:HealthStateCovid .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#startInfection
+covid:startInfection rdf:type owl:ObjectProperty ;
+                     owl:propertyChainAxiom ( time:hasDurationDescription
+                                              covid:hasBeginningInfection
+                                            ) .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#transmitsCovidTo
+covid:transmitsCovidTo rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf covid:CovidOntologyProperty .
+
+
+###  http://ontology.eil.utoronto.ca/icity/Household/isMemberOfHousehold
+icity-household:isMemberOfHousehold rdfs:domain person:Person ;
+                                    rdfs:range <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl#Household> .
+
+
+###  http://ontology.eil.utoronto.ca/icity/OM/hasBaseUnit
+<http://ontology.eil.utoronto.ca/icity/OM/hasBaseUnit> rdfs:domain iso21972:System_of_units .
+
+
+###  http://www.w3.org/2006/time#hasDurationDescription
+time:hasDurationDescription rdfs:subPropertyOf <https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/Time/TimeOntologyProperty> .
+
+
+###  https://w3id.org/codo#hasSymptom
+codo:hasSymptom rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf covid:CovidOntologyProperty ;
+                rdfs:range covid:Symptom .
+
+
+###  https://w3id.org/codo#isVaccinatedWith
+codo:isVaccinatedWith rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf covid:CovidOntologyProperty .
+
+
+###  https://w3id.org/codo#vaccinationStatus
+codo:vaccinationStatus rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf covid:CovidOntologyProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidOntologyDataProperty
+covid:CovidOntologyDataProperty rdf:type owl:DatatypeProperty .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasOutcomeTest
+covid:hasOutcomeTest rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf covid:CovidOntologyDataProperty ;
+                     rdfs:range xsd:string .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#hasSexLiteral
+covid:hasSexLiteral rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf covid:CovidOntologyDataProperty ;
+                    rdfs:domain person:Person .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#isFreeSymptom
+covid:isFreeSymptom rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf covid:CovidOntologyDataProperty ;
+                    rdfs:range xsd:boolean .
+
+
+###  http://www.w3.org/2006/time#second
+time:second rdfs:domain <http://org.semanticweb.owlapi/error#Error30> .
+
+
+###  http://www.w3.org/2006/time#week
+time:week rdfs:domain <http://org.semanticweb.owlapi/error#Error29> .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#BreakThroughInfectionPerson
+covid:BreakThroughInfectionPerson rdf:type owl:Class ;
+                                  rdfs:subClassOf covid:CovidOntologyThing ;
+                                  rdfs:comment """Identifying people who have died from covid but were vaccinated at least 14 days before
+they tested positive for Covid""" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#ContactPerson
+covid:ContactPerson rdf:type owl:Class ;
+                    owl:equivalentClass [ rdf:type owl:Restriction ;
+                                          owl:onProperty covid:hasContactWith ;
+                                          owl:someValuesFrom person:Person
+                                        ] ;
+                    rdfs:subClassOf activity:Activity .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#ContactWithPositiveCase
+covid:ContactWithPositiveCase rdf:type owl:Class ;
+                              rdfs:subClassOf activity:State ;
+                              rdfs:comment "A state indicating that an individual has been in contact with another person who has tested positive for COVID-19." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidDeath
+covid:CovidDeath rdf:type owl:Class ;
+                 rdfs:subClassOf activity:TerminalState ;
+                 rdfs:comment "is a person who died from COVID." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidOntologyThing
+covid:CovidOntologyThing rdf:type owl:Class .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidTest
+covid:CovidTest rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                             owl:onProperty activity:causes ;
+                                                             owl:someValuesFrom covid:HealthStateCovid
+                                                           ]
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty activity:enabledBy ;
+                                                             owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                  owl:unionOf ( covid:ContactWithPositiveCase
+                                                                                                covid:SymptomaticState
+                                                                                              )
+                                                                                ]
+                                                           ]
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty covid:hasOutcomeTest ;
+                                                             owl:someValuesFrom xsd:string
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:subClassOf activity:Activity ;
+                rdfs:comment "is the event of going to take a Covid test." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DateTimeInfection
+covid:DateTimeInfection rdf:type owl:Class ;
+                        owl:equivalentClass [ rdf:type owl:Restriction ;
+                                              owl:onProperty covid:hasBeginningInfection ;
+                                              owl:someValuesFrom time:Instant
+                                            ] ;
+                        rdfs:subClassOf time:DateTimeInterval .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DurationDescriptionInfection
+covid:DurationDescriptionInfection rdf:type owl:Class ;
+                                   rdfs:subClassOf time:DurationDescription .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#FirstContactPerson
+covid:FirstContactPerson rdf:type owl:Class ;
+                         rdfs:subClassOf covid:ContactPerson .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#HealthStateCovid
+covid:HealthStateCovid rdf:type owl:Class ;
+                       rdfs:subClassOf activity:NonTerminalState ;
+                       rdfs:comment "Is a state associated to PersonHealthStateCovid. It groups InfectedState, NonInfectedState, and RecoveredState." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#InfectedState
+covid:InfectedState rdf:type owl:Class ;
+                    owl:equivalentClass [ rdf:type owl:Restriction ;
+                                          owl:onProperty covid:hasOutcomeTest ;
+                                          owl:hasValue "Positive"
+                                        ] ;
+                    rdfs:subClassOf covid:HealthStateCovid ;
+                    owl:disjointWith covid:NonInfectedState ,
+                                     covid:RecoveredState ;
+                    rdfs:comment "is the state of a person who has the Covid" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#InfectedStateAsymptomatic
+covid:InfectedStateAsymptomatic rdf:type owl:Class ;
+                                rdfs:subClassOf covid:InfectedState ;
+                                rdfs:comment "Refers to a health state in which an individual is confirmed as infected but does not exhibit any clinical symptoms associated with COVID-19." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#InfectedStateSymptomatic
+covid:InfectedStateSymptomatic rdf:type owl:Class ;
+                               owl:equivalentClass [ rdf:type owl:Restriction ;
+                                                     owl:onProperty codo:hasSymptom ;
+                                                     owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ;
+                                                     owl:onClass covid:Symptom
+                                                   ] ;
+                               rdfs:subClassOf covid:InfectedState ;
+                               rdfs:comment "Refers to a health state in which an individual is confirmed as infected and presents with at least three clinically recognized symptoms associated with COVID-19" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#LastContactPerson
+covid:LastContactPerson rdf:type owl:Class ;
+                        rdfs:subClassOf covid:ContactPerson .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#NonInfectedState
+covid:NonInfectedState rdf:type owl:Class ;
+                       owl:equivalentClass [ rdf:type owl:Restriction ;
+                                             owl:onProperty covid:hasOutcomeTest ;
+                                             owl:hasValue "Negative"
+                                           ] ;
+                       rdfs:subClassOf covid:HealthStateCovid ;
+                       rdfs:comment "refers to the health state of an individual who has not contracted COVID-19, typically confirmed by a negative diagnostic test." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#OutcomeTest
+covid:OutcomeTest rdf:type owl:Class ;
+                  owl:equivalentClass [ rdf:type owl:Class ;
+                                        owl:oneOf ( covid:Negative
+                                                    covid:Positive
+                                                  )
+                                      ] ;
+                  rdfs:subClassOf covid:CovidOntologyThing ;
+                  rdfs:comment "refers to the possible results associated with a Covid Test." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonAtRisk
+covid:PersonAtRisk rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( person:Person
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty covid:hasState ;
+                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                owl:onClass covid:ContactWithPositiveCase
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
+                   rdfs:subClassOf covid:CovidOntologyThing ;
+                   rdfs:comment "A person who has been in contact with at least one infected person" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonContactWithEightCases
+covid:PersonContactWithEightCases rdf:type owl:Class ;
+                                  owl:equivalentClass [ owl:intersectionOf ( person:Person
+                                                                             [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty covid:hasState ;
+                                                                               owl:minQualifiedCardinality "8"^^xsd:nonNegativeInteger ;
+                                                                               owl:onClass covid:ContactWithPositiveCase
+                                                                             ]
+                                                                           ) ;
+                                                        rdf:type owl:Class
+                                                      ] ;
+                                  rdfs:subClassOf covid:CovidOntologyThing ;
+                                  rdfs:comment "denotes an individual who has been in contact with at least eight confirmed COVID-19 positive individuals." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonHealthStateCovid
+covid:PersonHealthStateCovid rdf:type owl:Class ;
+                             owl:equivalentClass [ owl:intersectionOf ( person:Person
+                                                                        [ rdf:type owl:Restriction ;
+                                                                          owl:onProperty covid:hasCovidTest ;
+                                                                          owl:someValuesFrom covid:CovidTest
+                                                                        ]
+                                                                        [ rdf:type owl:Restriction ;
+                                                                          owl:onProperty covid:hasState ;
+                                                                          owl:someValuesFrom covid:HealthStateCovid
+                                                                        ]
+                                                                      ) ;
+                                                   rdf:type owl:Class
+                                                 ] ;
+                             rdfs:subClassOf covid:CovidOntologyThing ;
+                             rdfs:comment "is a Person who has taken a CovidTest and is associated with a Covid-related HealthState (e.g., InfectedState, NonInfectedState, or RecoveredState), and may or may not be associated with a SymptomaticState." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#RecoveredState
+covid:RecoveredState rdf:type owl:Class ;
+                     rdfs:subClassOf covid:HealthStateCovid ;
+                     rdfs:comment "is the state that represents a person who has recovered." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#RecoveredStateAsymptomatic
+covid:RecoveredStateAsymptomatic rdf:type owl:Class ;
+                                 rdfs:subClassOf covid:RecoveredState ;
+                                 rdfs:comment "referes to the health  state of a person who has the Covid but without symptoms." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#RecoveredStateAsymptomaticWithTest
+covid:RecoveredStateAsymptomaticWithTest rdf:type owl:Class ;
+                                         rdfs:subClassOf covid:RecoveredStateAsymptomatic ;
+                                         rdfs:comment "is the state of a recovered person who hadn't symptoms and did Covid Test to confirm his/her recovery" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#RecoveredStateAsymptomaticWithoutTest
+covid:RecoveredStateAsymptomaticWithoutTest rdf:type owl:Class ;
+                                            rdfs:subClassOf covid:RecoveredStateAsymptomatic ;
+                                            rdfs:comment "is the state of a recovered person who hadn't symptoms and didn’t Covid Test" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#RecoveredStateSymptomatic
+covid:RecoveredStateSymptomatic rdf:type owl:Class ;
+                                rdfs:subClassOf covid:RecoveredState ;
+                                rdfs:comment "refers to a health state in which an individual has recovered from COVID-19 but continues to exhibit symptoms associated with the virus" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#RecoveredStateSymptomaticWithTest
+covid:RecoveredStateSymptomaticWithTest rdf:type owl:Class ;
+                                        rdfs:subClassOf covid:RecoveredStateSymptomatic ;
+                                        rdfs:comment "is the state of a recovered person who had symptoms and did Covid Test to confirm his/her recovery" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#RecoveredStateSymptomaticWithoutTest
+covid:RecoveredStateSymptomaticWithoutTest rdf:type owl:Class ;
+                                           rdfs:subClassOf covid:RecoveredStateSymptomatic ;
+                                           rdfs:comment "is the state of a recovered person who had symptoms and didn’t Covid Test" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#ResistantPerson
+covid:ResistantPerson rdf:type owl:Class ;
+                      rdfs:subClassOf covid:CovidOntologyThing ;
+                      rdfs:comment """Identifying Covid-resistant people. A person is Covid-resistant if they have been in
+contact with at least 10 people who had Covid at the time of contact, within any period of
+5 days.""" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#SeniorPerson
+covid:SeniorPerson rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( person:Person
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty person:hasAge ;
+                                                                owl:someValuesFrom [ owl:intersectionOf ( <http://ontology.eil.utoronto.ca/icity/OM/Duration>
+                                                                                                          [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                                                                                   owl:onProperty icity-household:hasValue ;
+                                                                                                                                   owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                                                                   owl:onClass <http://ontology.eil.utoronto.ca/icity/OM/Measure>
+                                                                                                                                 ]
+                                                                                                                                 [ rdf:type owl:Restriction ;
+                                                                                                                                   owl:onProperty iso21972:hasNumericalValue ;
+                                                                                                                                   owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                                                        owl:onDatatype xsd:decimal ;
+                                                                                                                                                        owl:withRestrictions ( [ xsd:minInclusive 65
+                                                                                                                                                                               ]
+                                                                                                                                                                             )
+                                                                                                                                                      ]
+                                                                                                                                 ]
+                                                                                                                               ) ;
+                                                                                                            rdf:type owl:Class
+                                                                                                          ]
+                                                                                                        ) ;
+                                                                                     rdf:type owl:Class
+                                                                                   ]
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
+                   rdfs:subClassOf covid:CovidOntologyThing ;
+                   rdfs:comment "is defined as an individual aged over 65 years." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#SuperSpreader
+covid:SuperSpreader rdf:type owl:Class ;
+                    owl:equivalentClass [ owl:intersectionOf ( person:Person
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty covid:transmitsCovidTo ;
+                                                                 owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
+                                                                 owl:onClass person:Person
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ] ;
+                    rdfs:subClassOf covid:CovidOntologyThing ;
+                    rdfs:comment "A super-spreader is a person who has been in contact with at least 5 people who subsequently developed Covid – within 14 days of contact, and do not live in the same household." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Symptom
+covid:Symptom rdf:type owl:Class ;
+              rdfs:subClassOf covid:CovidOntologyThing .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#SymptomaticState
+covid:SymptomaticState rdf:type owl:Class ;
+                       owl:equivalentClass [ rdf:type owl:Restriction ;
+                                             owl:onProperty codo:hasSymptom ;
+                                             owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ;
+                                             owl:onClass covid:Symptom
+                                           ] ;
+                       rdfs:subClassOf covid:HealthStateCovid ;
+                       rdfs:comment "A state in which an individual exhibits at least 3 symptoms associated with COVID-19." .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#VaccinatedPerson
+covid:VaccinatedPerson rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty covid:hasBeenVaccinated ;
+                                                                    owl:someValuesFrom covid:Vaccination
+                                                                  ]
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty codo:isVaccinatedWith ;
+                                                                    owl:someValuesFrom codo:COVID19-Vaccine
+                                                                  ]
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty codo:vaccinationStatus ;
+                                                                    owl:someValuesFrom codo:VaccineShot
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:subClassOf covid:CovidOntologyThing ;
+                       rdfs:comment "A person who has been vaccintaed with at least one done of a COVDI-19 vaccine" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#VaccinatedSuperSpreader
+covid:VaccinatedSuperSpreader rdf:type owl:Class ;
+                              owl:equivalentClass [ owl:intersectionOf ( covid:SuperSpreader
+                                                                         covid:VaccinatedPerson
+                                                                       ) ;
+                                                    rdf:type owl:Class
+                                                  ] ;
+                              rdfs:subClassOf covid:CovidOntologyThing .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Vaccination
+covid:Vaccination rdf:type owl:Class ;
+                  rdfs:subClassOf activity:Activity ;
+                  rdfs:comment "An event corresponding to the administration of a COVID-19 vaccine to an individual" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/OM/Measure
+<http://ontology.eil.utoronto.ca/icity/OM/Measure> owl:equivalentClass [ rdf:type owl:Restriction ;
+                                                                         owl:onProperty iso21972:hasNumericalValue ;
+                                                                         owl:someValuesFrom xsd:decimal
+                                                                       ] .
+
+
+###  http://ontology.eil.utoronto.ca/icontact.owl#CottageAddress
+icontact-owl:CottageAddress rdfs:subClassOf <http://org.semanticweb.owlapi/error#Error5> ,
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty icontact-owl:hasAddressType ;
+                                              owl:allValuesFrom icontact-owl:AddressType
+                                            ] .
+
+
+###  http://ontology.eil.utoronto.ca/icontact.owl#FaxNumber
+icontact-owl:FaxNumber rdfs:subClassOf <http://org.semanticweb.owlapi/error#Error6> .
+
+
+###  http://org.semanticweb.owlapi/error#Error29
+<http://org.semanticweb.owlapi/error#Error29> rdf:type owl:Class .
+
+
+###  http://org.semanticweb.owlapi/error#Error30
+<http://org.semanticweb.owlapi/error#Error30> rdf:type owl:Class .
+
+
+###  http://org.semanticweb.owlapi/error#Error31
+<http://org.semanticweb.owlapi/error#Error31> rdf:type owl:Class .
+
+
+###  http://org.semanticweb.owlapi/error#Error4
+<http://org.semanticweb.owlapi/error#Error4> rdf:type owl:Class .
+
+
+###  http://org.semanticweb.owlapi/error#Error5
+<http://org.semanticweb.owlapi/error#Error5> rdf:type owl:Class .
+
+
+###  http://org.semanticweb.owlapi/error#Error6
+<http://org.semanticweb.owlapi/error#Error6> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/SYMP_0000462
+<http://purl.obolibrary.org/obo/SYMP_0000462> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2006/time#TemporalEntity
+time:TemporalEntity rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                      owl:onProperty person:hasAge ;
+                                      owl:someValuesFrom <http://ontology.eil.utoronto.ca/icity/OM/Duration>
+                                    ] .
+
+
+###  https://w3id.org/codo#COVID19-Vaccine
+codo:COVID19-Vaccine rdf:type owl:Class ;
+                     rdfs:subClassOf covid:CovidOntologyThing .
+
+
+###  https://w3id.org/codo#COVIDRO_AdverseEffect
+codo:COVIDRO_AdverseEffect rdf:type owl:Class .
+
+
+###  https://w3id.org/codo#GeneralBodyStateFinding
+codo:GeneralBodyStateFinding rdf:type owl:Class .
+
+
+###  https://w3id.org/codo#LessCommonSymptom
+codo:LessCommonSymptom rdf:type owl:Class .
+
+
+###  https://w3id.org/codo#MostCommonSymptom
+codo:MostCommonSymptom rdf:type owl:Class .
+
+
+###  https://w3id.org/codo#OtherLessCommonSymptom
+codo:OtherLessCommonSymptom rdf:type owl:Class .
+
+
+###  https://w3id.org/codo#RespiratorySymptom
+codo:RespiratorySymptom rdf:type owl:Class .
+
+
+###  https://w3id.org/codo#SevereCOVID-19Symptom
+codo:SevereCOVID-19Symptom rdf:type owl:Class .
+
+
+###  https://w3id.org/codo#SkinManifestation
+codo:SkinManifestation rdf:type owl:Class .
+
+
+###  https://w3id.org/codo#VaccineShot
+codo:VaccineShot rdf:type owl:Class ;
+                 rdfs:subClassOf covid:CovidOntologyThing .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#AddressImane
+covid:AddressImane rdf:type owl:NamedIndividual ;
+                   icontact-owl:hasCity covid:Tangier ;
+                   icontact-owl:hasCountry covid:Morocco ;
+                   icontact-owl:hasPostalCode "9000" ,
+                                              "90000" ;
+                   icontact-owl:hasStreet "Resistance" ;
+                   icontact-owl:hasUnitNumber 17 ;
+                   icontact-owl:hasBuilding 24 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#ContactPerson_Imane_Eavan
+covid:ContactPerson_Imane_Eavan rdf:type owl:NamedIndividual ,
+                                         covid:ContactPerson ;
+                                activity:beginOf covid:DateTimeContact_ImaneEavan ;
+                                covid:hasContactWith covid:Person_Eavan .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#ContactPerson_Imane_Jules
+covid:ContactPerson_Imane_Jules rdf:type owl:NamedIndividual ,
+                                         covid:ContactPerson ;
+                                activity:beginOf covid:DateTimeContact_ImaneJules ;
+                                covid:hasContactWith covid:Person_Jules .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#ContactPerson_Imane_Robin
+covid:ContactPerson_Imane_Robin rdf:type owl:NamedIndividual ,
+                                         covid:ContactPerson ;
+                                activity:beginOf covid:DateTimeContact_ImaneRobin ;
+                                covid:hasContactWith covid:Person_Robin .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#ContactPerson_Imane_Salma
+covid:ContactPerson_Imane_Salma rdf:type owl:NamedIndividual ,
+                                         covid:ContactPerson ;
+                                activity:beginOf covid:DateTimeContact_ImaneSalma ;
+                                covid:hasContactWith covid:Person_Salma .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#ContactPerson_Imane_Zineb
+covid:ContactPerson_Imane_Zineb rdf:type owl:NamedIndividual ,
+                                         covid:ContactPerson ;
+                                activity:beginOf covid:DateTimeContact_ImaneZineb ;
+                                covid:hasContactWith covid:Person_Zineb .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidTestImane
+covid:CovidTestImane rdf:type owl:NamedIndividual ,
+                              covid:CovidTest ;
+                     activity:beginOf covid:TimeInstantCovidTest_Imane ;
+                     activity:causes covid:HealthStateImane ;
+                     activity:endOf covid:TimeInstantCovidTest_Imane ;
+                     covid:hasResult covid:Positive .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidTestJulie
+covid:CovidTestJulie rdf:type owl:NamedIndividual ;
+                     activity:beginOf covid:TimeInstantCovidTest_Julie ;
+                     activity:endOf covid:TimeInstantCovidTest_Julie ;
+                     covid:hasOutcomeTest "Positive" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidTestJulie2
+covid:CovidTestJulie2 rdf:type owl:NamedIndividual ;
+                      activity:beginOf covid:TimeInstantCovidTest_Julie2 ;
+                      covid:hasOutcomeTest "Negative" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidTest_Eavan
+covid:CovidTest_Eavan rdf:type owl:NamedIndividual ,
+                               covid:CovidTest ;
+                      activity:beginOf covid:TimeInstantCovidTest_Eavan ;
+                      covid:hasOutcomeTest "Positive" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidTest_Jules
+covid:CovidTest_Jules rdf:type owl:NamedIndividual ,
+                               covid:CovidTest ;
+                      activity:beginOf covid:TimeInstantCovidTest_Jules ;
+                      covid:hasOutcomeTest "Positive" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidTest_Robin
+covid:CovidTest_Robin rdf:type owl:NamedIndividual ,
+                               covid:CovidTest ;
+                      activity:beginOf covid:TimenInstantCovidTest_Robin ;
+                      covid:hasOutcomeTest "Positive" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidTest_Salma
+covid:CovidTest_Salma rdf:type owl:NamedIndividual ,
+                               covid:ContactPerson ;
+                      activity:beginOf covid:TimenInstantCovidTest_Salma ;
+                      covid:hasOutcomeTest "Positive" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#CovidTest_Zineb
+covid:CovidTest_Zineb rdf:type owl:NamedIndividual ,
+                               covid:CovidTest ;
+                      activity:beginOf covid:TimeInstantCovidTest_Zineb ;
+                      covid:hasOutcomeTest "Positive" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DateTimeContact_ImaneEavan
+covid:DateTimeContact_ImaneEavan rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-09"^^xsd:date ,
+                                                "2025-11-11"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DateTimeContact_ImaneJules
+covid:DateTimeContact_ImaneJules rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-07"^^xsd:date ,
+                                                "2025-11-10"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DateTimeContact_ImaneRobin
+covid:DateTimeContact_ImaneRobin rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-09"^^xsd:date ,
+                                                "2025-11-11"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DateTimeContact_ImaneSalma
+covid:DateTimeContact_ImaneSalma rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-08"^^xsd:date ,
+                                                "2025-11-10"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DateTimeContact_ImaneZineb
+covid:DateTimeContact_ImaneZineb rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-10"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DateTimeContact_Zineb
+covid:DateTimeContact_Zineb rdf:type owl:NamedIndividual ,
+                                     time:Instant ;
+                            time:inXSDDate "2025-11-10"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DateTimeInfectionImane
+covid:DateTimeInfectionImane rdf:type owl:NamedIndividual ,
+                                      covid:DateTimeInfection ;
+                             covid:hasBeginningInfection covid:TimeInstantCovidTest_Imane .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DateTimeInfection_Julie
+covid:DateTimeInfection_Julie rdf:type owl:NamedIndividual ;
+                              covid:hasBeginningInfection covid:TimeInstantCovidTest_Julie .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DurationDescriptionImane
+covid:DurationDescriptionImane rdf:type owl:NamedIndividual ,
+                                        covid:DurationDescriptionInfection ;
+                               time:days 14 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#DurationDescription_Julie
+covid:DurationDescription_Julie rdf:type owl:NamedIndividual ;
+                                time:days 5 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#HealthStateImane
+covid:HealthStateImane rdf:type owl:NamedIndividual ,
+                                covid:HealthStateCovid ;
+                       time:hasDurationDescription covid:DurationDescriptionImane ;
+                       time:hasTime covid:DateTimeInfectionImane ;
+                       covid:hasOutcomeTest "Positive" .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#HealthState_Eavan
+covid:HealthState_Eavan rdf:type owl:NamedIndividual ,
+                                 covid:HealthStateCovid .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#HealthState_Jules
+covid:HealthState_Jules rdf:type owl:NamedIndividual ,
+                                 covid:HealthStateCovid .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#HealthState_Julie
+covid:HealthState_Julie rdf:type owl:NamedIndividual ,
+                                 activity:State ;
+                        time:hasDurationDescription covid:DurationDescription_Julie ;
+                        time:hasTime covid:DateTimeInfection_Julie .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#HealthState_Robin
+covid:HealthState_Robin rdf:type owl:NamedIndividual ,
+                                 covid:HealthStateCovid .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#HealthState_Salma
+covid:HealthState_Salma rdf:type owl:NamedIndividual ,
+                                 covid:HealthStateCovid .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#HealthState_Zineb
+covid:HealthState_Zineb rdf:type owl:NamedIndividual ,
+                                 covid:HealthStateCovid .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#HouseholdImane
+covid:HouseholdImane rdf:type owl:NamedIndividual ,
+                              <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl#Household> ;
+                     icontact-owl:hasAddress covid:AddressImane .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Household_Eavan
+covid:Household_Eavan rdf:type owl:NamedIndividual ,
+                               <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl#Household> .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Household_Jules
+covid:Household_Jules rdf:type owl:NamedIndividual ,
+                               <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl#Household> .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Household_Julie
+covid:Household_Julie rdf:type owl:NamedIndividual ,
+                               <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl#Household> .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Household_Robin
+covid:Household_Robin rdf:type owl:NamedIndividual ,
+                               <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl#Household> .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Household_Salma
+covid:Household_Salma rdf:type owl:NamedIndividual ,
+                               <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl#Household> .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Household_Zineb
+covid:Household_Zineb rdf:type owl:NamedIndividual ,
+                               <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl#Household> .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Morocco
+covid:Morocco rdf:type owl:NamedIndividual .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Negative
+covid:Negative rdf:type owl:NamedIndividual ,
+                        covid:OutcomeTest .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#P001
+covid:P001 rdf:type owl:NamedIndividual ,
+                    person:PersonId .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#P002
+covid:P002 rdf:type owl:NamedIndividual ,
+                    person:PersonId .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#P003
+covid:P003 rdf:type owl:NamedIndividual ,
+                    person:PersonId .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#P004
+covid:P004 rdf:type owl:NamedIndividual ,
+                    person:PersonId .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#P005
+covid:P005 rdf:type owl:NamedIndividual ,
+                    person:PersonId .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#P006
+covid:P006 rdf:type owl:NamedIndividual ,
+                    person:PersonId .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#P007
+covid:P007 rdf:type owl:NamedIndividual ,
+                    person:PersonId .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonPD_Eavan
+covid:PersonPD_Eavan rdf:type owl:NamedIndividual ,
+                              person:PersonPD ;
+                     person:hasPersonID covid:P003 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonPD_Imane
+covid:PersonPD_Imane rdf:type owl:NamedIndividual ,
+                              person:PersonPD ;
+                     person:hasPersonID covid:P001 ;
+                     schema:birthDate covid:birthDate_Imane .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonPD_Jules
+covid:PersonPD_Jules rdf:type owl:NamedIndividual ,
+                              person:PersonPD ;
+                     person:hasPersonID covid:P004 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonPD_Julie
+covid:PersonPD_Julie rdf:type owl:NamedIndividual ,
+                              person:PersonPD ;
+                     person:hasPersonID covid:P002 ;
+                     schema:birthDate covid:birthDate_Julie .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonPD_Robin
+covid:PersonPD_Robin rdf:type owl:NamedIndividual ,
+                              person:PersonPD ;
+                     person:hasPersonID covid:P005 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonPD_Salma
+covid:PersonPD_Salma rdf:type owl:NamedIndividual ,
+                              person:PersonPD ;
+                     person:hasPersonID covid:P006 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#PersonPD_Zineb
+covid:PersonPD_Zineb rdf:type owl:NamedIndividual ,
+                              person:PersonPD ;
+                     person:hasPersonID covid:P007 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Person_Eavan
+covid:Person_Eavan rdf:type owl:NamedIndividual ,
+                            person:Person ;
+                   covid:hasBeenVaccinated covid:Vaccination_Eavan ;
+                   covid:hasCovidTest covid:CovidTest_Eavan ;
+                   covid:hasState covid:HealthState_Eavan ;
+                   change:manifestationOf covid:PersonPD_Eavan ;
+                   icity-household:isMemberOfHousehold covid:Household_Eavan ;
+                   codo:isVaccinatedWith codo:COVAXYN ;
+                   codo:vaccinationStatus codo:FirstDose .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Person_Imane
+covid:Person_Imane rdf:type owl:NamedIndividual ,
+                            person:Person ;
+                   covid:hasContact covid:ContactPerson_Imane_Eavan ,
+                                    covid:ContactPerson_Imane_Jules ,
+                                    covid:ContactPerson_Imane_Robin ,
+                                    covid:ContactPerson_Imane_Salma ,
+                                    covid:ContactPerson_Imane_Zineb ;
+                   covid:hasCovidTest covid:CovidTestImane ;
+                   covid:hasState covid:HealthStateImane ;
+                   change:manifestationOf covid:PersonPD_Imane ;
+                   icity-household:isMemberOfHousehold covid:HouseholdImane ;
+                   person:hasAge covid:durationImane ;
+                   codo:hasSymptom codo:Anxiety ,
+                                   codo:Cough ,
+                                   codo:Fever ;
+                   covid:isFreeSymptom "true"^^xsd:boolean .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Person_Jules
+covid:Person_Jules rdf:type owl:NamedIndividual ,
+                            person:Person ;
+                   covid:hasCovidTest covid:CovidTest_Jules ;
+                   covid:hasState covid:HealthState_Jules ;
+                   change:manifestationOf covid:PersonPD_Jules ;
+                   icity-household:isMemberOfHousehold covid:Household_Jules .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Person_Julie
+covid:Person_Julie rdf:type owl:NamedIndividual ,
+                            person:Person ;
+                   covid:hasCovidTest covid:CovidTestJulie ,
+                                      covid:CovidTestJulie2 ;
+                   covid:hasState covid:HealthState_Julie ;
+                   change:manifestationOf covid:PersonPD_Julie ;
+                   icity-household:isMemberOfHousehold covid:Household_Julie .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Person_Robin
+covid:Person_Robin rdf:type owl:NamedIndividual ,
+                            person:Person ;
+                   covid:hasCovidTest covid:CovidTest_Robin ;
+                   covid:hasState covid:HealthState_Robin ;
+                   change:manifestationOf covid:PersonPD_Robin ;
+                   icity-household:isMemberOfHousehold covid:Household_Robin .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Person_Salma
+covid:Person_Salma rdf:type owl:NamedIndividual ,
+                            person:Person ;
+                   covid:hasCovidTest covid:CovidTest_Salma ;
+                   covid:hasState covid:HealthState_Salma ;
+                   change:manifestationOf covid:PersonPD_Salma ;
+                   icity-household:isMemberOfHousehold covid:Household_Salma .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Person_Zineb
+covid:Person_Zineb rdf:type owl:NamedIndividual ,
+                            person:Person ;
+                   covid:hasCovidTest covid:CovidTest_Zineb ;
+                   covid:hasState covid:HealthState_Zineb ;
+                   change:manifestationOf covid:PersonPD_Zineb ;
+                   icity-household:isMemberOfHousehold covid:Household_Zineb .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Positive
+covid:Positive rdf:type owl:NamedIndividual ,
+                        covid:OutcomeTest .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Tangier
+covid:Tangier rdf:type owl:NamedIndividual .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimeInstantCovidTest_Eavan
+covid:TimeInstantCovidTest_Eavan rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-12"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimeInstantCovidTest_Imane
+covid:TimeInstantCovidTest_Imane rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-11"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimeInstantCovidTest_Jules
+covid:TimeInstantCovidTest_Jules rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-13"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimeInstantCovidTest_Julie
+covid:TimeInstantCovidTest_Julie rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-20"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimeInstantCovidTest_Julie2
+covid:TimeInstantCovidTest_Julie2 rdf:type owl:NamedIndividual ;
+                                  time:inXSDDate "2025-11-16"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimeInstantCovidTest_Robin
+covid:TimeInstantCovidTest_Robin rdf:type owl:NamedIndividual ;
+                                 time:inXSDDate "2025-11-11"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimeInstantCovidTest_Zineb
+covid:TimeInstantCovidTest_Zineb rdf:type owl:NamedIndividual ,
+                                          time:Instant ;
+                                 time:inXSDDate "2025-11-13"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimeInstantVaccination_Eavan
+covid:TimeInstantVaccination_Eavan rdf:type owl:NamedIndividual ,
+                                            time:Instant ;
+                                   time:inXSDDate "2025-11-28"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimenInstantCovidTest_Robin
+covid:TimenInstantCovidTest_Robin rdf:type owl:NamedIndividual ;
+                                  time:inXSDDate "2025-11-14"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#TimenInstantCovidTest_Salma
+covid:TimenInstantCovidTest_Salma rdf:type owl:NamedIndividual ;
+                                  time:inXSDDate "2025-11-14"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#Vaccination_Eavan
+covid:Vaccination_Eavan rdf:type owl:NamedIndividual ,
+                                 covid:Vaccination ;
+                        activity:beginOf covid:TimeInstantVaccination_Eavan .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#birthDate_Imane
+covid:birthDate_Imane rdf:type owl:NamedIndividual ,
+                               time:Instant ;
+                      time:inXSDDate "1997-03-01"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#birthDate_Julie
+covid:birthDate_Julie rdf:type owl:NamedIndividual ;
+                      time:inXSDDate "1985-10-10"^^xsd:date .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#durationAge_Imane
+covid:durationAge_Imane rdf:type owl:NamedIndividual ,
+                                 <http://ontology.eil.utoronto.ca/icity/OM/Measure> ;
+                        iso21972:hasNumericalValue 28 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#durationAge_Julie
+covid:durationAge_Julie rdf:type owl:NamedIndividual ,
+                                 <http://ontology.eil.utoronto.ca/icity/OM/Measure> ;
+                        iso21972:hasNumericalValue 40 .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#durationImane
+covid:durationImane rdf:type owl:NamedIndividual ,
+                             <http://ontology.eil.utoronto.ca/icity/OM/Duration> ;
+                    icity-household:hasValue covid:durationAge_Imane .
+
+
+###  http://ontology.eil.utoronto.ca/icity/COVID#duration_Julie
+covid:duration_Julie rdf:type owl:NamedIndividual ,
+                              <http://ontology.eil.utoronto.ca/icity/OM/Duration> ;
+                     icity-household:hasValue covid:durationAge_Julie .
+
+
+###  https://w3id.org/codo#AchesAndPains
+codo:AchesAndPains rdf:type owl:NamedIndividual ,
+                            covid:Symptom ,
+                            <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                   rdfs:comment "SCTID: 82991003"@en ;
+                   rdfs:label "Generalized aches and pains (finding)"@en .
+
+
+###  https://w3id.org/codo#Anxiety
+codo:Anxiety rdf:type owl:NamedIndividual ,
+                      codo:OtherLessCommonSymptom .
+
+
+###  https://w3id.org/codo#Astrazeneca
+codo:Astrazeneca rdf:type owl:NamedIndividual ,
+                          codo:COVID19-Vaccine .
+
+
+###  https://w3id.org/codo#BoosterDose
+codo:BoosterDose rdf:type owl:NamedIndividual ,
+                          codo:VaccineShot .
+
+
+###  https://w3id.org/codo#BrainInflammation
+codo:BrainInflammation rdf:type owl:NamedIndividual ,
+                                codo:OtherLessCommonSymptom .
+
+
+###  https://w3id.org/codo#BreathingWithoutDifficulty
+codo:BreathingWithoutDifficulty rdf:type owl:NamedIndividual ,
+                                         <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                                rdfs:label "Breathing without difficulty"@en .
+
+
+###  https://w3id.org/codo#Breathlessness
+codo:Breathlessness rdf:type owl:NamedIndividual ,
+                             <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                    rdfs:comment "A dyspneic condition."@en ;
+                    rdfs:label "Breathlessness"@en ;
+                    <http://www.w3.org/2004/02/skos/core#altLabel> "Shortness of breath"@en .
+
+
+###  https://w3id.org/codo#COVAXYN
+codo:COVAXYN rdf:type owl:NamedIndividual ,
+                      codo:COVID19-Vaccine .
+
+
+###  https://w3id.org/codo#COVIDRO_AchesAndPains
+codo:COVIDRO_AchesAndPains rdf:type owl:NamedIndividual ,
+                                    <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                           rdfs:comment "Aches and pains" .
+
+
+###  https://w3id.org/codo#COVIDRO_BreathingWithoutDifficulty
+codo:COVIDRO_BreathingWithoutDifficulty rdf:type owl:NamedIndividual ,
+                                                 <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                                        rdfs:comment "Breathing without difficulty"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_Breathlessness
+codo:COVIDRO_Breathlessness rdf:type owl:NamedIndividual ,
+                                     <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                            rdfs:comment "Breathlessness"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_Cough
+codo:COVIDRO_Cough rdf:type owl:NamedIndividual ,
+                            <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                   rdfs:comment "Cough"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_Diarrhea
+codo:COVIDRO_Diarrhea rdf:type owl:NamedIndividual ,
+                               <http://purl.obolibrary.org/obo/SYMP_0000462> ,
+                               codo:COVIDRO_AdverseEffect .
+
+
+###  https://w3id.org/codo#COVIDRO_Dizziness
+codo:COVIDRO_Dizziness rdf:type owl:NamedIndividual ,
+                                <http://purl.obolibrary.org/obo/SYMP_0000462> ,
+                                codo:COVIDRO_AdverseEffect .
+
+
+###  https://w3id.org/codo#COVIDRO_Dysgeusia
+codo:COVIDRO_Dysgeusia rdf:type owl:NamedIndividual ,
+                                <http://purl.obolibrary.org/obo/SYMP_0000462> ,
+                                codo:COVIDRO_AdverseEffect .
+
+
+###  https://w3id.org/codo#COVIDRO_Dyspnea
+codo:COVIDRO_Dyspnea rdf:type owl:NamedIndividual ,
+                              <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                     rdfs:comment "Dyspnea"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_Fever
+codo:COVIDRO_Fever rdf:type owl:NamedIndividual ,
+                            <http://purl.obolibrary.org/obo/SYMP_0000462> ,
+                            codo:COVIDRO_AdverseEffect ;
+                   rdfs:comment "Fever"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_Malaise
+codo:COVIDRO_Malaise rdf:type owl:NamedIndividual ,
+                              <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                     rdfs:comment "Malaise"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_Pain
+codo:COVIDRO_Pain rdf:type owl:NamedIndividual ,
+                           <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                  rdfs:comment "Pain"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_Pneumonia
+codo:COVIDRO_Pneumonia rdf:type owl:NamedIndividual ,
+                                <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                       rdfs:comment "Pneumonia"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_RunnyNose
+codo:COVIDRO_RunnyNose rdf:type owl:NamedIndividual ,
+                                <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                       rdfs:comment "Runny nose"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_SeverePneumonia
+codo:COVIDRO_SeverePneumonia rdf:type owl:NamedIndividual ,
+                                      <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                             rdfs:comment "Severe pneumonia"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_Sneezing
+codo:COVIDRO_Sneezing rdf:type owl:NamedIndividual ,
+                               <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                      rdfs:comment "Sneezing"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_SoreThroat
+codo:COVIDRO_SoreThroat rdf:type owl:NamedIndividual ,
+                                 <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                        rdfs:comment "Sore throat"@en .
+
+
+###  https://w3id.org/codo#COVIDRO_URTI
+codo:COVIDRO_URTI rdf:type owl:NamedIndividual ,
+                           covid:Symptom ,
+                           <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+                  rdfs:comment "Upper Respiratory Tract Infection"@en ;
+                  rdfs:label "URTI" .
+
+
+###  https://w3id.org/codo#Confusion
+codo:Confusion rdf:type owl:NamedIndividual ,
+                        codo:OtherLessCommonSymptom ,
+                        codo:SevereCOVID-19Symptom .
+
+
+###  https://w3id.org/codo#Conjunctivitis
+codo:Conjunctivitis rdf:type owl:NamedIndividual ,
+                             codo:LessCommonSymptom ;
+                    rdfs:label "Conjunctivitis"@en ;
+                    <http://www.w3.org/2004/02/skos/core#altLabel> "red eyes"@en .
+
+
+###  https://w3id.org/codo#Cough
+codo:Cough rdf:type owl:NamedIndividual ,
+                    covid:Symptom ,
+                    codo:RespiratorySymptom ;
+           rdfs:comment "SCTID: 49727002"@en ;
+           rdfs:label "Cough"@en .
+
+
+###  https://w3id.org/codo#Delirium
+codo:Delirium rdf:type owl:NamedIndividual ,
+                       covid:Symptom ,
+                       codo:OtherLessCommonSymptom .
+
+
+###  https://w3id.org/codo#Depression
+codo:Depression rdf:type owl:NamedIndividual ,
+                         covid:Symptom ,
+                         codo:OtherLessCommonSymptom .
+
+
+###  https://w3id.org/codo#Diarrhea
+codo:Diarrhea rdf:type owl:NamedIndividual ,
+                       covid:Symptom ,
+                       codo:LessCommonSymptom ;
+              rdfs:comment "SCTID: 62315008"@en ;
+              rdfs:label "Diarrhea"@en .
+
+
+###  https://w3id.org/codo#Dizziness
+codo:Dizziness rdf:type owl:NamedIndividual ,
+                        covid:Symptom ,
+                        codo:LessCommonSymptom .
+
+
+###  https://w3id.org/codo#DryCough
+codo:DryCough rdf:type owl:NamedIndividual ,
+                       covid:Symptom ,
+                       codo:MostCommonSymptom ,
+                       codo:RespiratorySymptom ;
+              rdfs:comment "SCTID: 11833005"@en ;
+              rdfs:label "Dry cough"@en .
+
+
+###  https://w3id.org/codo#Dyspnea
+codo:Dyspnea rdf:type owl:NamedIndividual ,
+                      covid:Symptom ,
+                      <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+             rdfs:comment "difficult or labored respiration"@en ;
+             rdfs:label "Dyspnea"@en ;
+             <http://www.w3.org/2004/02/skos/core#altLabel> "Dyspnoea"@en .
+
+
+###  https://w3id.org/codo#Fever
+codo:Fever rdf:type owl:NamedIndividual ,
+                    codo:MostCommonSymptom ;
+           rdfs:comment "SCTID: 386661006"@en ;
+           rdfs:label "Fever"@en .
+
+
+###  https://w3id.org/codo#FirstDose
+codo:FirstDose rdf:type owl:NamedIndividual ,
+                        codo:VaccineShot .
+
+
+###  https://w3id.org/codo#HackingCough
+codo:HackingCough rdf:type owl:NamedIndividual ,
+                           covid:Symptom ,
+                           codo:RespiratorySymptom ;
+                  rdfs:comment "SCTTID: 59994004"@en ;
+                  rdfs:label "Hacking cough"@en .
+
+
+###  https://w3id.org/codo#Headache
+codo:Headache rdf:type owl:NamedIndividual ,
+                       covid:Symptom ,
+                       codo:LessCommonSymptom .
+
+
+###  https://w3id.org/codo#HighTemperature
+codo:HighTemperature rdf:type owl:NamedIndividual ,
+                              covid:Symptom ,
+                              codo:SevereCOVID-19Symptom .
+
+
+###  https://w3id.org/codo#Irritability
+codo:Irritability rdf:type owl:NamedIndividual ,
+                           codo:OtherLessCommonSymptom .
+
+
+###  https://w3id.org/codo#JointPain
+codo:JointPain rdf:type owl:NamedIndividual ,
+                        codo:LessCommonSymptom .
+
+
+###  https://w3id.org/codo#LossOfAppetite
+codo:LossOfAppetite rdf:type owl:NamedIndividual ,
+                             covid:Symptom ,
+                             codo:SevereCOVID-19Symptom .
+
+
+###  https://w3id.org/codo#LossOfSmell
+codo:LossOfSmell rdf:type owl:NamedIndividual ,
+                          covid:Symptom ,
+                          codo:LessCommonSymptom .
+
+
+###  https://w3id.org/codo#LossOfTaste
+codo:LossOfTaste rdf:type owl:NamedIndividual ,
+                          covid:Symptom ,
+                          codo:LessCommonSymptom .
+
+
+###  https://w3id.org/codo#Malaise
+codo:Malaise rdf:type owl:NamedIndividual ,
+                      covid:Symptom ,
+                      <http://purl.obolibrary.org/obo/SYMP_0000462> ,
+                      codo:GeneralBodyStateFinding ;
+             rdfs:comment "physical discomfort (as mild sickness or depression) (Source: WordNet)"@en ;
+             rdfs:isDefinedBy "SNOMED CT"@en ;
+             rdfs:label "Malaise"@en ;
+             <http://www.w3.org/2004/02/skos/core#altLabel> "SCTID: 367391008"@en .
+
+
+###  https://w3id.org/codo#MusclePain
+codo:MusclePain rdf:type owl:NamedIndividual ,
+                         covid:Symptom ,
+                         codo:LessCommonSymptom .
+
+
+###  https://w3id.org/codo#Nausea
+codo:Nausea rdf:type owl:NamedIndividual ,
+                     covid:Symptom ,
+                     codo:LessCommonSymptom .
+
+
+###  https://w3id.org/codo#NerveDamage
+codo:NerveDamage rdf:type owl:NamedIndividual ,
+                          covid:Symptom ,
+                          codo:OtherLessCommonSymptom ;
+                 rdfs:label "Nerve damage"@en .
+
+
+###  https://w3id.org/codo#Pain
+codo:Pain rdf:type owl:NamedIndividual ,
+                   covid:Symptom ,
+                   <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+          rdfs:comment "SCTID: 22253000"@en ;
+          rdfs:label "Pain"@en .
+
+
+###  https://w3id.org/codo#PersistentPainInChest
+codo:PersistentPainInChest rdf:type owl:NamedIndividual ,
+                                    covid:Symptom ,
+                                    codo:SevereCOVID-19Symptom ;
+                           rdfs:label "Persistent pain in chest"@en .
+
+
+###  https://w3id.org/codo#PersistentPressureInChest
+codo:PersistentPressureInChest rdf:type owl:NamedIndividual ,
+                                        covid:Symptom ,
+                                        codo:SevereCOVID-19Symptom ;
+                               rdfs:label "Persistent pressure in chest"@en .
+
+
+###  https://w3id.org/codo#Pneumonia
+codo:Pneumonia rdf:type owl:NamedIndividual ,
+                        covid:Symptom ,
+                        <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+               rdfs:comment "Pneumonia is classified as severe when the heart, the kidneys or the circulatory system are at risk of failing, or if the lungs can no longer take in enough oxygen."@en .
+
+
+###  https://w3id.org/codo#ReducedConsciousness
+codo:ReducedConsciousness rdf:type owl:NamedIndividual ,
+                                   codo:OtherLessCommonSymptom ;
+                          rdfs:label "Reduced consciousness"@en .
+
+
+###  https://w3id.org/codo#RunnyNose
+codo:RunnyNose rdf:type owl:NamedIndividual ,
+                        covid:Symptom ,
+                        <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+               rdfs:comment "SCTID: 267101005"@en ;
+               rdfs:label "Nasal discharge presen"@en ,
+                          "Nose dripping"@en ,
+                          "Nose running"@en .
+
+
+###  https://w3id.org/codo#SecondDose
+codo:SecondDose rdf:type owl:NamedIndividual ,
+                         codo:VaccineShot .
+
+
+###  https://w3id.org/codo#SeverePneumonia
+codo:SeverePneumonia rdf:type owl:NamedIndividual ,
+                              covid:Symptom ,
+                              <http://purl.obolibrary.org/obo/SYMP_0000462> .
+
+
+###  https://w3id.org/codo#ShortnessOfBreath
+codo:ShortnessOfBreath rdf:type owl:NamedIndividual ,
+                                codo:SevereCOVID-19Symptom .
+
+
+###  https://w3id.org/codo#SkinRash
+codo:SkinRash rdf:type owl:NamedIndividual ,
+                       covid:Symptom ,
+                       codo:LessCommonSymptom ,
+                       codo:SkinManifestation .
+
+
+###  https://w3id.org/codo#SleepDisorders
+codo:SleepDisorders rdf:type owl:NamedIndividual ,
+                             covid:Symptom ,
+                             codo:OtherLessCommonSymptom ;
+                    rdfs:label "Sleep disorders"@en .
+
+
+###  https://w3id.org/codo#Sneezing
+codo:Sneezing rdf:type owl:NamedIndividual ,
+                       covid:Symptom ,
+                       <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+              rdfs:comment "SCTID: 76067001"@en ;
+              rdfs:label "Sneezing"@en .
+
+
+###  https://w3id.org/codo#SoreThroat
+codo:SoreThroat rdf:type owl:NamedIndividual ,
+                         covid:Symptom ,
+                         codo:LessCommonSymptom ;
+                rdfs:comment "SCTID: 162397003"@en ;
+                rdfs:label "Sore throat"@en ;
+                <http://www.w3.org/2004/02/skos/core#altLabel> "Pain in throat"@en ,
+                                                               "Raw throat"@en .
+
+
+###  https://w3id.org/codo#Strokes
+codo:Strokes rdf:type owl:NamedIndividual ,
+                      covid:Symptom ,
+                      codo:OtherLessCommonSymptom .
+
+
+###  https://w3id.org/codo#ThirdDose
+codo:ThirdDose rdf:type owl:NamedIndividual ,
+                        codo:VaccineShot .
+
+
+###  https://w3id.org/codo#Tired
+codo:Tired rdf:type owl:NamedIndividual ,
+                    covid:Symptom ,
+                    codo:MostCommonSymptom ;
+           rdfs:comment "SCTID: 224960004"@en ;
+           rdfs:label "Feeling tired"@en ;
+           <http://www.w3.org/2004/02/skos/core#altLabel> "Fatigue"@en .
+
+
+###  https://w3id.org/codo#URTI
+codo:URTI rdf:type owl:NamedIndividual ,
+                   covid:Symptom ,
+                   <http://purl.obolibrary.org/obo/SYMP_0000462> ;
+          rdfs:comment "SCTID: 54150009"@en ;
+          rdfs:label "URTI"@en ,
+                     "Upper Respiratory Tract Infection"@en .
+
+
+[ owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger
+] .
+
+[ owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+ ] .
+
+[ owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+ ] .
+
+[ owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger
+ ] .
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                          owl:onProperty change:manifestationOf ;
+                          owl:someValuesFrom icity-household:FamilyPD
+                        ]
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty change:manifestationOf ;
+                          owl:allValuesFrom icity-household:FamilyPD
+                        ]
+                      ) ;
+   rdf:type owl:Class ;
+   rdfs:subClassOf icity-household:Family
+ ] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

@@ -1,0 +1,106 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX change: <http://ontology.eil.utoronto.ca/icity/Change/>
+PREFIX person: <http://ontology.eil.utoronto.ca/icity/Person/>
+PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX codo: <https://w3id.org/codo#>
+PREFIX household: <http://ontology.eil.utoronto.ca/icity/Household/>
+PREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>
+PREFIX icontact-owl: <http://ontology.eil.utoronto.ca/icontact.owl#>
+PREFIX iso21972: <http://ontology.eil.utoronto.ca/ISO21972/iso21972#>
+
+DELETE {
+    ?state rdf:type covid:InfectedStateSymptomatic .
+    ?person codo:hasSymptom ?sym .
+}
+
+INSERT {
+
+    # --- 1) Nouveau type ---
+    ?state rdf:type covid:RecoveredStateSymptomaticWithTest .
+
+    # --- 2) Manifestation historique ---
+    ?manifestation rdf:type covid:PersonHealthStateCovid ;
+                   covid:hasState ?state ;
+                   change:manifestationOf ?personPD ;
+                   change:existsAt ?instant .
+
+    # --- 3) Instant avec date du test ---
+    ?instant rdf:type time:Instant ;
+             time:inXSDDate ?lastDate .
+}
+
+WHERE {
+
+    # État actuel infecté + symptomatique
+    ?person covid:hasState ?state .
+    ?state rdf:type covid:InfectedStateSymptomatic .
+
+    # Patient correspondant
+    ?person change:manifestationOf ?personPD .
+
+    # ≥3 symptômes
+    {
+        SELECT ?person (COUNT(?s) AS ?nbSym)
+        WHERE { ?person codo:hasSymptom ?s . }
+        GROUP BY ?person
+        HAVING (?nbSym >= 3)
+    }
+
+    # isFreeSymptom = true
+    ?person covid:isFreeSymptom ?sf .
+    FILTER(LCASE(STR(?sf)) = "true")
+
+    # Dernière date de test
+    {
+        SELECT ?person (MAX(?d) AS ?lastDate)
+        WHERE {
+            ?person covid:hasCovidTest ?t .
+            ?t activity:beginOf ?ti .
+            ?ti time:inXSDDate ?d .
+        }
+        GROUP BY ?person
+    }
+
+    # Le dernier test doit être négatif
+    ?person covid:hasCovidTest ?test .
+    ?test activity:beginOf ?ti2 .
+    ?ti2 time:inXSDDate ?lastDate .
+    ?test covid:hasOutcomeTest "Negative" .
+
+    # Symptômes à supprimer
+    OPTIONAL { ?person codo:hasSymptom ?sym . }
+
+    # Transformer la date YYYY-MM-DD → YYYYMMDD
+    BIND(REPLACE(STR(?lastDate), "-", "") AS ?dateNum)
+
+    # Identifier la personne
+    BIND( STRAFTER(STR(?person), "Person_") AS ?name )
+
+    # Construire l’IRI de l’instant
+    BIND(
+        IRI(
+            CONCAT(
+                STR(covid:),
+                "Instant_",
+                ?dateNum
+            )
+        ) AS ?instant
+    )
+
+    # Construire l’IRI de la manifestation
+    BIND(
+        IRI(
+            CONCAT(
+                STR(covid:),
+                "Manifestation_",
+                ?name,
+                "_RecoveredStateSymptomaticWithTest_",
+                ?dateNum
+            )
+        ) AS ?manifestation
+    )
+}

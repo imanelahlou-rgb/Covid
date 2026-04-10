@@ -1,0 +1,52 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX change: <http://ontology.eil.utoronto.ca/icity/Change/>
+PREFIX person: <http://ontology.eil.utoronto.ca/icity/Person/>
+PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX codo: <https://w3id.org/codo#>
+PREFIX household: <http://ontology.eil.utoronto.ca/icity/Household/>
+PREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>
+PREFIX icontact-owl: <http://ontology.eil.utoronto.ca/icontact.owl#>
+PREFIX iso21972: <http://ontology.eil.utoronto.ca/ISO21972/iso21972#>
+
+INSERT {
+    # Ajouter le nouvel état
+    ?currentState rdf:type covid:NonInfectedState .
+
+    # Créer une nouvelle manifestation historique
+    ?manifestation rdf:type covid:PersonHealthStateCovid ;
+                   change:manifestationOf ?personPD ;
+                   covid:hasState ?currentState ;
+                   change:existsAt ?now .
+}
+
+WHERE {
+
+    # Récupérer la personne et son état actuel
+    ?person covid:hasState ?currentState .
+
+    ?person covid:hasCovidTest ?test .
+    ?test covid:hasOutcomeTest "Negative"^^xsd:string .
+
+    # Récupérer PersonPD
+    ?person change:manifestationOf ?personPD .
+
+    # Timestamp
+    BIND(NOW() AS ?now)
+
+    # Construire un IRI unique
+    BIND(
+        IRI(
+            CONCAT(
+                STR(covid:),
+                "Manifestation_",
+                REPLACE(STR(?person), ".+#", ""),
+                "_NonInfectedState_",
+                REPLACE(STR(?now), "[^0-9]", "")
+            )
+        ) AS ?manifestation
+    )
+}

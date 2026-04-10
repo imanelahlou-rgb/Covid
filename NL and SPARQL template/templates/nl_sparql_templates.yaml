@@ -1,0 +1,393 @@
+# =============================================================================
+# NL → SPARQL 1.1 Template Mapping for KGQA
+# =============================================================================
+# Two-stage framework: Asking Stage + Locating Stage (Calligraphy.pdf).
+# OWL-compatible: no Wikidata qualifiers (QK/QV), no reification, no n-ary.
+# SPARQL 1.1 only (W3C REC 20130321). No RDF-star.
+# =============================================================================
+
+placeholder_system:
+  E: "entity IRI"
+  E2: "second entity IRI"
+  C: "class IRI"
+  C2: "class IRI"
+  P: "object property IRI"
+  P1: "first object property IRI (multi-hop path)"
+  P2: "second object property IRI"
+  P3: "third object property IRI (3-hop path)"
+  K: "attribute property IRI"
+  K1: "filtering attribute"
+  K2: "returned attribute"
+  K1_value: "datatype property IRI used to get a comparable literal from the intermediate node used by K1 (e.g. time:inXSDDate)"
+  V: "literal value (render as properly-typed literal by generator: e.g. \"engineer\", \"30\"^^xsd:int, \"2020-01-01\"^^xsd:date)"
+  V2: "second literal value (e.g. second filter in Intersection)"
+  OP: "operator (=, !=, >, <)"
+  PATH: "path description phrase (e.g. 'hasCovidTest X that hasResult Y')"
+  main_entity_var: "?e"
+  note: "Other variables: ?x, ?val, ?v1, ?v2, ?cmpVal, ?valNum, ?mid, etc."
+
+# -----------------------------------------------------------------------------
+# DATATYPE RULES (for FILTER and ORDER BY)
+# -----------------------------------------------------------------------------
+# - Numeric comparisons/order-by: cast using xsd:decimal(?val) and
+#   xsd:decimal(<V>) (or xsd:integer when appropriate).
+# - Date comparisons/order-by: compare xsd:date(?val) with xsd:date(<V>) OR
+#   use intermediate time node + K1_value (e.g. time:inXSDDate) then cast to xsd:date.
+# - String equality/inequality: use direct =, != (no >, <).
+# - Generator chooses cast (decimal/integer/date) based on attribute type.
+# -----------------------------------------------------------------------------
+datatype_rules:
+  - rule: "For numeric comparisons and ORDER BY: cast with xsd:decimal(?val) / xsd:decimal(<V>) or xsd:integer when appropriate."
+  - rule: "For date comparisons and ORDER BY: use xsd:date(?val) and xsd:date(<V>), or intermediate node + K1_value then cast to xsd:date."
+  - rule: "For string: use direct = or != only; do not use >, < for string comparison."
+  - rule: "When OP is one of >, <, >=, <= use a helper variable (e.g. ?cmpVal) and cast both sides for reliable comparison."
+
+# -----------------------------------------------------------------------------
+# ASKING STRATEGIES
+# -----------------------------------------------------------------------------
+
+asking:
+  QueryName:
+    - nl: "What/Who is <E>"
+      sparql:
+        description: "Return name/label of entity. <K> should be a label-like property (e.g. rdfs:label, schema:name) chosen by the generator."
+        query: |
+          SELECT DISTINCT ?name
+          WHERE {
+            <E> <K> ?name .
+          }
+
+  QueryAttribute:
+    - nl: "What is the <K> of <E>?"
+      sparql:
+        description: "Return single attribute value for entity."
+        query: |
+          SELECT DISTINCT ?val
+          WHERE {
+            <E> <K> ?val .
+          }
+
+  Relation:
+    - nl: "What is the relationship between <E> and <E2>?"
+      sparql:
+        description: "Return object(s) of object property from <E> to <E2>."
+        query: |
+          SELECT DISTINCT ?object
+          WHERE {
+            <E> <P> ?object .
+            FILTER(?object = <E2>)
+          }
+    - nl: "What is the relationship between <E> and <E2>? (return predicate)"
+      sparql:
+        description: "Return predicate linking the two entities."
+        query: |
+          SELECT DISTINCT ?p ?object
+          WHERE {
+            <E> ?p ?object .
+            FILTER(?object = <E2>)
+          }
+
+  Count:
+    - nl: "How many <E>"
+      sparql:
+        description: "Count distinct ?e; inject locating snippet to bind ?e."
+        query: |
+          SELECT (COUNT(DISTINCT ?e) AS ?count)
+          WHERE {
+            # LOCATING_SNIPPET
+            ?e a <C> .
+          }
+
+  SelectAmong:
+    - nl: "Among <E>, which one has the largest <K>?"
+      sparql:
+        description: "Single entity with maximum <K>; locating snippet binds ?e. For numeric/date ORDER BY use casted variable (see datatype_rules)."
+        query: |
+          SELECT ?e
+          WHERE {
+            # LOCATING_SNIPPET
+            ?e <K> ?val .
+            BIND(xsd:decimal(?val) AS ?valNum)
+          }
+          ORDER BY DESC(?valNum)
+          LIMIT 1
+    - nl: "Among <E>, which one has the smallest <K>?"
+      sparql:
+        description: "Single entity with minimum <K>. Use xsd:decimal(?val) or xsd:date(?val) as ?valNum when appropriate."
+        query: |
+          SELECT ?e
+          WHERE {
+            # LOCATING_SNIPPET
+            ?e <K> ?val .
+            BIND(xsd:decimal(?val) AS ?valNum)
+          }
+          ORDER BY ASC(?valNum)
+          LIMIT 1
+
+  SelectBetween:
+    - nl: "Among <E> and <E2>, which one has the larger <K>?"
+      sparql:
+        description: "Compare two entities by <K>. For numeric/date use casted variable in ORDER BY."
+        query: |
+          SELECT ?entity ?val
+          WHERE {
+            { <E> <K> ?val . BIND(<E> AS ?entity) }
+            UNION
+            { <E2> <K> ?val . BIND(<E2> AS ?entity) }
+            BIND(xsd:decimal(?val) AS ?valNum)
+          }
+          ORDER BY DESC(?valNum)
+          LIMIT 1
+    - nl: "Among <E> and <E2>, which one has the smaller <K>?"
+      sparql:
+        description: "Same pattern, smaller."
+        query: |
+          SELECT ?entity ?val
+          WHERE {
+            { <E> <K> ?val . BIND(<E> AS ?entity) }
+            UNION
+            { <E2> <K> ?val . BIND(<E2> AS ?entity) }
+            BIND(xsd:decimal(?val) AS ?valNum)
+          }
+          ORDER BY ASC(?valNum)
+          LIMIT 1
+
+  Verify:
+    - nl: "For <E>, is its <K> <OP> <V>?"
+      sparql:
+        description: "ASK form. When OP is >,<,>=,<= use ?cmpVal and cast both sides (see datatype_rules)."
+        query: |
+          ASK
+          WHERE {
+            <E> <K> ?val .
+            BIND(xsd:decimal(?val) AS ?cmpVal)
+            FILTER(?cmpVal <OP> xsd:decimal(<V>))
+          }
+    - nl: "For <E>, is its <K> <OP> <V>? (SELECT boolean)"
+      sparql:
+        description: "SELECT boolean using EXISTS. Use cast for numeric/date when OP is >,<,>=,<=."
+        query: |
+          SELECT (EXISTS {
+            <E> <K> ?val .
+            BIND(xsd:decimal(?val) AS ?cmpVal)
+            FILTER(?cmpVal <OP> xsd:decimal(<V>))
+          } AS ?result)
+          WHERE { }
+
+  # Constrained attribute query (OWL-compatible; not Wikidata statement qualifiers)
+  QualifierLiteral:
+    - nl: "A <C2> has <K1> <V>. What is its <K2>?"
+      sparql:
+        description: "Entities of type <C2> with <K1>=<V>; return their <K2>. <V> rendered as typed literal by generator."
+        query: |
+          SELECT DISTINCT ?v2
+          WHERE {
+            ?x a <C2> .
+            ?x <K1> ?v1 .
+            FILTER(?v1 = <V>)
+            ?x <K2> ?v2 .
+          }
+
+  # Constrained attribute query (OWL-compatible; not Wikidata statement qualifiers)
+  QualifierRelational:
+    - nl: "The <C> that <P> <E2> — what is its <K>?"
+      sparql:
+        description: "Entities of type <C> related via <P> to <E2>; return their attribute <K>."
+        query: |
+          SELECT DISTINCT ?val
+          WHERE {
+            ?x a <C> .
+            ?x <P> <E2> .
+            ?x <K> ?val .
+          }
+
+  # NL-only (SPARQL comes from Count + composed locating)
+  LogicalIntersection:
+    - nl: "How many entities are both <C> and <C2>?"
+    - nl: "How many <C> are also <C2>?"
+    - nl: "How many are both <C> and <C2>?"
+
+  LogicalUnion:
+    - nl: "How many entities are either <C> or <C2>?"
+    - nl: "How many are <C> or <C2>?"
+    - nl: "How many entities are <C> or <C2>?"
+
+  # Multi-hop NL (SPARQL built in code)
+  MultiHopQueryAttribute:
+    - nl: "What is the <K> of the <E> linked to the <C> that <PATH>?"
+    - nl: "What is the <K> of the <E> that the <C> <PATH>?"
+  MultiHopVerify:
+    - nl: "Is the <K> of the <E> linked to the <C> that <PATH> equal to <V>?"
+  MultiHopCount:
+    - nl: "How many targets are reachable from the <C> that <PATH>?"
+  MultiHopSelectAmong:
+    - nl: "Among targets reachable from the <C> that <PATH>, which one has the largest <K>?"
+    - nl: "Among targets reachable from the <C> that <PATH>, which one has the smallest <K>?"
+
+# -----------------------------------------------------------------------------
+# LOCATING STRATEGIES
+# -----------------------------------------------------------------------------
+# WHERE snippets that bind ?e. Composable inside asking queries.
+# -----------------------------------------------------------------------------
+
+locating:
+  EntityName:
+    - nl: "entity named / IRI"
+      sparql_snippet:
+        description: "?e identified by attribute value. Use FILTER for literal; generator renders <V> as properly-typed literal."
+        where: |
+          ?e <K> ?v .
+          FILTER(?v = <V>)
+    - nl: "entity IRI"
+      sparql_snippet:
+        description: "?e bound to given entity."
+        where: |
+          BIND(<E> AS ?e) .
+
+  ConceptName:
+    - nl: "<C>"
+      sparql_snippet:
+        description: "?e is instance of class <C>."
+        where: |
+          ?e a <C> .
+
+  ConceptAttribute:
+    - nl: "the (<C>) whose <K> is <OP> <V>"
+      sparql_snippet:
+        description: "?e is <C> and has <K> satisfying comparison. For numeric/date use cast (see datatype_rules)."
+        where: |
+          ?e a <C> .
+          ?e <K> ?v .
+          BIND(xsd:decimal(?v) AS ?cmpV)
+          FILTER(?cmpV <OP> xsd:decimal(<V>))
+
+  ConceptRelation:
+    - nl: "the (<C>) that <P> <E>"
+      sparql_snippet:
+        description: "?e is <C> and has <P> pointing to <E>."
+        where: |
+          ?e a <C> .
+          ?e <P> <E> .
+
+  MultiHop:
+    - nl: "<C> that <P> something that <P2> <E>"
+      sparql_snippet:
+        description: "2-hop: ?e is <C>, related via <P> to ?mid, which has <P2> to <E>. P2 is second object property IRI."
+        where: |
+          ?e a <C> .
+          ?e <P> ?mid .
+          ?mid <P2> <E> .
+
+  MultiHop2:
+    - nl: "<C> that <P1> something that <P2> <E>"
+      sparql_snippet:
+        description: "2-hop structural path. Compact notation: <C><P1><P2><E>. No qualifiers; pure object property navigation."
+        where: |
+          ?e a <C> .
+          ?e <P1> ?x .
+          ?x <P2> <E> .
+
+  MultiHop3:
+    - nl: "<C> that <P1> something that <P2> something that <P3> <E>"
+      sparql_snippet:
+        description: "3-hop structural path. Compact notation: <C><P1><P2><P3><E>. No qualifiers; pure object property navigation."
+        where: |
+          ?e a <C> .
+          ?e <P1> ?x .
+          ?x <P2> ?y .
+          ?y <P3> <E> .
+
+  Intersection:
+    - nl: "Condition 1 and Condition 2"
+      sparql_snippet:
+        description: "?e in both <C> and <C2>."
+        where: |
+          ?e a <C> .
+          ?e a <C2> .
+    - nl: "Condition 1 and Condition 2 (two attributes)"
+      sparql_snippet:
+        description: "?e with two attribute constraints."
+        where: |
+          ?e a <C> .
+          ?e <K> ?v1 .
+          ?e <K2> ?v2 .
+          FILTER(?v1 <OP> <V>)
+          FILTER(?v2 <OP> <V2>)
+
+  Union:
+    - nl: "Condition 1 or Condition 2"
+      sparql_snippet:
+        description: "?e in <C> or <C2>."
+        where: |
+          { ?e a <C> }
+          UNION
+          { ?e a <C2> }
+
+# -----------------------------------------------------------------------------
+# COMPOSITION RULES
+# -----------------------------------------------------------------------------
+# 1) Locating stage binds ?e.
+# 2) Asking stage consumes ?e.
+# When composing: replace <E> in asking with ?e; inject locating snippet
+# into WHERE; keep variable consistency.
+# -----------------------------------------------------------------------------
+
+composition_rules:
+  - rule: "Locating stage binds ?e via one of the locating WHERE snippets."
+  - rule: "Asking stage consumes ?e: use ?e in SELECT (e.g. QueryName) or in WHERE (e.g. Count aggregates over ?e)."
+  - rule: "When composing: replace <E> in the asking query with ?e so the asking pattern applies to the located entity."
+  - rule: "Inject the chosen locating snippet inside the asking query's WHERE block so ?e is bound before use."
+  - rule: "For Count and SelectAmong: replace the placeholder comment # LOCATING_SNIPPET (and any default pattern like ?e a <C>) with the full locating snippet."
+  - rule: "Keep variable names consistent: locating uses ?e; asking may use ?e, ?val, ?name, etc. Do not reuse ?e for different entities in the same query."
+
+# -----------------------------------------------------------------------------
+# COMPOSED EXAMPLES
+# -----------------------------------------------------------------------------
+# 1) Simple attribute query (ConceptAttribute locating + QueryName)
+# 2) Multi-hop query (MultiHop locating + return ?e)
+# 3) QualifierLiteral (OWL-compatible: K1 filter, K2 return)
+# -----------------------------------------------------------------------------
+
+composed_examples:
+  - name: "Simple attribute query"
+    description: "ConceptAttribute locating + QueryName. Person with age > 30, what is their name? Numeric cast for filter."
+    nl: "What is the name of the person whose age is greater than 30?"
+    sparql: |
+      PREFIX ex: <http://example.org/>
+      SELECT DISTINCT ?name
+      WHERE {
+        # Locating: ConceptAttribute — person whose age > 30
+        ?e a ex:Person .
+        ?e ex:age ?v .
+        BIND(xsd:decimal(?v) AS ?cmpV)
+        FILTER(?cmpV > 30)
+        # Asking: QueryName — name of ?e
+        ?e ex:name ?name .
+      }
+
+  - name: "Multi-hop query"
+    description: "MultiHop locating: country that has a capital with population > 1M. Return country."
+    nl: "Which country has a capital with population over 1 million?"
+    sparql: |
+      PREFIX ex: <http://example.org/>
+      SELECT DISTINCT ?e
+      WHERE {
+        # Locating: MultiHop 2-hop (P=hasCapital, P2=population used as attribute on ?mid)
+        ?e a ex:Country .
+        ?e ex:hasCapital ?mid .
+        ?mid ex:population ?pop .
+        FILTER(xsd:decimal(?pop) > 1000000)
+      }
+
+  - name: "QualifierLiteral query"
+    description: "OWL-compatible QualifierLiteral: <C2>=Person, <K1>=role, <V>=engineer, <K2>=name. EntityName-style literal filter."
+    nl: "What is the name of the person whose role is engineer?"
+    sparql: |
+      PREFIX ex: <http://example.org/>
+      SELECT DISTINCT ?v2
+      WHERE {
+        ?x a ex:Person .
+        ?x ex:role ?v1 .
+        FILTER(?v1 = "engineer")
+        ?x ex:name ?v2 .
+      }

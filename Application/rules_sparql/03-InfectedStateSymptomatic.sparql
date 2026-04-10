@@ -1,0 +1,74 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX covid:   <http://ontology.eil.utoronto.ca/icity/COVID#>
+PREFIX codo:    <https://w3id.org/codo#>
+PREFIX change:  <http://ontology.eil.utoronto.ca/icity/Change/>
+PREFIX time:    <http://www.w3.org/2006/time#>
+PREFIX activity:<http://ontology.eil.utoronto.ca/icity/Activity/>
+
+INSERT {
+  # --- 1) NOUVEL état "InfectedStateSymptomatic" ---
+  ?newState rdf:type covid:InfectedStateSymptomatic .
+
+  # --- 2) Lier la personne au NOUVEL état (on garde l’historique) ---
+  ?person covid:hasState ?newState .
+
+  # --- 3) Nouvelle manifestation liée au NOUVEL état ---
+  ?manifestation a covid:PersonHealthStateCovid ;
+                 covid:hasState ?newState ;
+                 change:manifestationOf ?personPD ;
+                 change:existsAt ?instant .
+
+  # --- 4) Instant (date du DERNIER test positif) ---
+  ?instant rdf:type time:Instant ;
+           time:inXSDDate ?lastTestDate .
+}
+WHERE {
+  # A) Personnes ayant ≥ 3 symptômes
+  {
+    SELECT ?person
+    WHERE { ?person codo:hasSymptom ?sym . }
+    GROUP BY ?person
+    HAVING (COUNT(?sym) >= 3)
+  }
+
+  # B) Dernier test POSITIF (date max)
+  {
+    SELECT ?person (MAX(?dTest) AS ?lastTestDate)
+    WHERE {
+      ?person covid:hasCovidTest ?test .
+      ?test covid:hasOutcomeTest "Positive"^^xsd:string .
+      ?test activity:beginOf ?ti .
+      ?ti   time:inXSDDate ?dTest .
+    }
+    GROUP BY ?person
+  }
+
+  # C) Vérifier que ce test est bien celui de la date max
+  ?person   covid:hasCovidTest ?testUsed .
+  ?testUsed activity:beginOf   ?tiUsed .
+  ?tiUsed   time:inXSDDate     ?lastTestDate .
+
+  # D) PersonPD (pour relier la manifestation)
+  ?person change:manifestationOf ?personPD .
+
+  # E) Préparer des IRIs stables (date 2025-12-03 -> 20251203)
+  BIND(REPLACE(STR(?lastTestDate), "-", "") AS ?dateNum)
+
+  # Nom lisible (fallback si pas de "Person_")
+  BIND(
+    IF(CONTAINS(STR(?person), "Person_"),
+       STRAFTER(STR(?person), "Person_"),
+       REPLACE(STR(?person), "^.*[#/]", "")
+    ) AS ?name
+  )
+
+  # F) Construire Instant / State / Manifestation
+  BIND( IRI(CONCAT(STR(covid:), "Instant_", ?dateNum)) AS ?instant )
+  BIND( IRI(CONCAT(STR(covid:), "State_", ?name, "_InfectedStateSymptomatic_", ?dateNum)) AS ?newState )
+  BIND( IRI(CONCAT(STR(covid:), "Manifestation_", ?name, "_InfectedStateSymptomatic_", ?dateNum)) AS ?manifestation )
+
+  # G) Idempotence : ne pas recréer si déjà présent
+  FILTER NOT EXISTS { ?manifestation rdf:type covid:PersonHealthStateCovid }
+  FILTER NOT EXISTS { ?person covid:hasState ?newState }
+}

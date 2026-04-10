@@ -1,0 +1,17 @@
+{
+  "eval_path": "eval_set_1.jsonl",
+  "questions_processed": 20,
+  "questions_with_final_spans": 20,
+  "questions_with_queryable_span_retrieval": 20,
+  "avg_final_spans_per_question": 26.6,
+  "avg_queryable_final_spans_per_question": 26.55,
+  "stage_missing_counts": {},
+  "required_order_confirmed": true,
+  "required_order": [
+    "normalization",
+    "constraint_extraction",
+    "span_extraction_rule_plus_ernie",
+    "chroma_topk_per_final_span"
+  ],
+  "output_jsonl": "outputs/partial_pipeline_eval20.jsonl"
+}

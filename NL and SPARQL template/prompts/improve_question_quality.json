@@ -1,0 +1,87 @@
+{
+  "title": "Improve KGQA question and answer quality",
+  "description": "You are given a dataset entry containing a natural language question, its corresponding SPARQL query, and the SPARQL raw result. Your task is to improve the natural language quality of the dataset entry while strictly preserving its semantic meaning.",
+  "input_fields": [
+    "A natural language question",
+    "Its corresponding SPARQL query",
+    "The SPARQL raw result"
+  ],
+  "important_rules": [
+    "DO NOT modify the SPARQL query under any circumstances.",
+    "DO NOT change the logic or structure of the SPARQL query.",
+    "DO NOT mention technical terms such as: knowledge graph, ontology, RDF, SPARQL.",
+    "The meaning of the selected question must remain strictly aligned with the provided SPARQL query.",
+    "The natural language answer must be fluent and suitable for a general audience.",
+    "Do NOT return short answers like \"yes\" or \"no\".",
+    "Convert boolean answers into full explanatory sentences.",
+    "If the result is Boolean → generate a complete confirmation or negation sentence.",
+    "If the result is Entity → integrate it naturally into a sentence.",
+    "If the result is Literal (number/date) → express it clearly in context.",
+    "If the result is Multi-hop result → explain it clearly and fluently."
+  ],
+  "task": [
+    "Rewrite the question into three semantically equivalent paraphrases with high lexical diversity.",
+    "Select the paraphrase that best matches the SPARQL semantics.",
+    "Generate a fluent natural language answer based on the SPARQL result."
+  ],
+  "output_format": {
+    "description": "Return the result strictly in this JSON format (no markdown code fence, no extra text).",
+    "schema": {
+      "original_question": "...",
+      "paraphrases": {
+        "o1": "...",
+        "o2": "...",
+        "o3": "..."
+      },
+      "best": "...",
+      "natural_language_answer": "...",
+      "sparql_query": "UNCHANGED ORIGINAL SPARQL QUERY"
+    }
+  },
+  "examples": [
+    {
+      "name": "EXAMPLE 1 (Boolean)",
+      "input": {
+        "text": "Is Marc Coulon licensed to drive?",
+        "sparql": "SELECT ?status\nWHERE {\n  covid:Marc_Coulon covid:isLicensedDriver ?status .\n}",
+        "sparql_result": "false"
+      },
+      "expected_output": {
+        "original_question": "Is Marc Coulon licensed to drive?",
+        "paraphrases": {
+          "o1": "Does Marc Coulon hold a valid driving license?",
+          "o2": "Is Marc Coulon officially registered as a licensed driver?",
+          "o3": "Has Marc Coulon obtained legal authorization to drive?"
+        },
+        "best": "Does Marc Coulon hold a valid driving license?",
+        "natural_language_answer": "Marc Coulon does not hold a valid driving license.",
+        "sparql_query": "SELECT ?status WHERE { covid:Marc_Coulon covid:isLicensedDriver ?status . }"
+      }
+    },
+    {
+      "name": "EXAMPLE 2 (Non-Boolean)",
+      "input": {
+        "text": "What is the most common symptom of a person who tested positive for COVID-19?",
+        "sparql": "SELECT DISTINCT ?symptom\nWHERE {\n  ?p rdf:type covid:Person .\n  ?p covid:hasCovidTest ?test .\n  ?test covid:testResult covid:Positive .\n  ?p covid:hasSymptom ?symptom .\n  ?symptom rdf:type covid:MostCommonSymptom .\n}\nLIMIT 1",
+        "sparql_result": "Fever"
+      },
+      "expected_output": {
+        "original_question": "What is the most common symptom of a person who tested positive for COVID-19?",
+        "paraphrases": {
+          "o1": "Which symptom is most frequently observed in individuals diagnosed with COVID-19?",
+          "o2": "Among people who received a positive COVID-19 test result, what is the most common symptom?",
+          "o3": "What symptom most commonly appears in patients confirmed to have COVID-19?"
+        },
+        "best": "Among people who received a positive COVID-19 test result, what is the most common symptom?",
+        "natural_language_answer": "The most commonly observed symptom in individuals who tested positive for COVID-19 is fever.",
+        "sparql_query": "SELECT DISTINCT ?symptom WHERE { ?p rdf:type covid:Person . ?p covid:hasCovidTest ?test . ?test covid:testResult covid:Positive . ?p covid:hasSymptom ?symptom . ?symptom rdf:type covid:MostCommonSymptom . } LIMIT 1"
+      }
+    }
+  ],
+  "reminder": [
+    "Never alter the SPARQL query.",
+    "Preserve full semantic alignment between question and query.",
+    "Produce fluent, natural responses.",
+    "Do not expose internal system details (no KG/ontology/RDF/SPARQL in the question or answer)."
+  ]
+}

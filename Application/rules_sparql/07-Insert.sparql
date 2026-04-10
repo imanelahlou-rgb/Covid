@@ -1,0 +1,22 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX change: <http://ontology.eil.utoronto.ca/icity/Change/>
+PREFIX person: <http://ontology.eil.utoronto.ca/icity/Person/>
+PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX codo: <https://w3id.org/codo#>
+PREFIX household: <http://ontology.eil.utoronto.ca/icity/Household/>
+PREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>
+PREFIX icontact-owl: <http://ontology.eil.utoronto.ca/icontact.owl#>
+PREFIX iso21972: <http://ontology.eil.utoronto.ca/ISO21972/iso21972#>
+
+INSERT {
+  ?x rdf:type ?super .
+}
+WHERE {
+  ?x rdf:type ?sub .
+  ?sub rdfs:subClassOf+ ?super .
+  FILTER(?sub != ?super)
+}

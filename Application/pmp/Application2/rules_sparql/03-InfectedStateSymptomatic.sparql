@@ -1,0 +1,83 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>
+PREFIX codo: <https://w3id.org/codo#>
+PREFIX change: <http://ontology.eil.utoronto.ca/icity/Change/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>
+
+DELETE {
+    ?state rdf:type covid:NonInfectedState .
+}
+
+INSERT {
+
+    # --- 1) Mise à jour du type d’état ---
+    ?state rdf:type covid:InfectedStateSymptomatic .
+
+    # --- 2) Nouvelle manifestation ---
+    ?manifestation a covid:PersonHealthStateCovid ;
+                   covid:hasState ?state ;
+                   change:manifestationOf ?personPD ;
+                   change:existsAt ?instant .
+
+    # --- 3) Instant avec la date du dernier test positif ---
+    ?instant rdf:type time:Instant ;
+             time:inXSDDate ?lastTestDate .
+}
+
+WHERE {
+
+    # --- A. Personne ayant ≥ 3 symptômes ---
+    {
+        SELECT ?person
+        WHERE { ?person codo:hasSymptom ?sym . }
+        GROUP BY ?person
+        HAVING (COUNT(?sym) >= 3)
+    }
+
+    # --- B. Dernier test positif ---
+    {
+        SELECT ?person (MAX(?dTest) AS ?lastTestDate)
+        WHERE {
+            ?person covid:hasCovidTest ?test .
+            ?test covid:hasOutcomeTest "Positive"^^xsd:string .
+            ?test activity:beginOf ?ti .
+            ?ti time:inXSDDate ?dTest .
+        }
+        GROUP BY ?person
+    }
+
+    # --- C. Vérifier que ce test est bien le dernier ---
+    ?person covid:hasCovidTest ?testUsed .
+    ?testUsed activity:beginOf ?tiUsed .
+    ?tiUsed time:inXSDDate ?lastTestDate .
+
+    # --- D. Récupérer état courant ---
+    ?person covid:hasState ?state .
+
+    # --- E. PersonPD ---
+    ?person change:manifestationOf ?personPD .
+
+    # --- F. Nettoyage date pour en faire un ID ---
+    BIND(REPLACE(STR(?lastTestDate), "-", "") AS ?dateNum)
+
+    # --- G. Nom de la personne ---
+    BIND( STRAFTER(STR(?person), "Person_") AS ?name )
+
+    # --- H. Construire l’instant ---
+    BIND(
+        IRI(CONCAT(STR(covid:), "Instant_", ?dateNum))
+        AS ?instant
+    )
+
+    # --- I. Construire identifiant manifestation ---
+    BIND(
+        IRI(
+            CONCAT(
+                STR(covid:),
+                "Manifestation_", ?name, "_InfectedStateSymptomatic_", ?dateNum
+            )
+        ) AS ?manifestation
+    )
+}

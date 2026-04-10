@@ -1,0 +1,79 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX covid:   <http://ontology.eil.utoronto.ca/icity/COVID#>
+PREFIX time:    <http://www.w3.org/2006/time#>
+PREFIX change:  <http://ontology.eil.utoronto.ca/icity/Change/>
+PREFIX activity:<http://ontology.eil.utoronto.ca/icity/Activity/>
+
+INSERT {
+  # --- Nouvel état NonInfected ---
+  ?newState rdf:type covid:NonInfectedState .
+
+  # --- Lier la personne au NOUVEL état (on garde l’historique) ---
+  ?person covid:hasState ?newState .
+
+  # --- Manifestation historique pointant vers le NOUVEL état ---
+  ?manifestation rdf:type covid:PersonHealthStateCovid ;
+                 change:manifestationOf ?personPD ;
+                 covid:hasState ?newState ;
+                 change:existsAt ?instant .
+
+  # --- Instant (date du dernier test) ---
+  ?instant rdf:type time:Instant ;
+           time:inXSDDate ?lastDate .
+}
+WHERE {
+  # 0) Person ↔ PersonPD
+  ?person change:manifestationOf ?personPD .
+
+  # 1) Dernier test (date max)
+  {
+    SELECT ?person (MAX(?d) AS ?lastDate)
+    WHERE {
+      ?person covid:hasCovidTest ?t .
+      ?t activity:beginOf ?ti .
+      ?ti time:inXSDDate ?d .
+    }
+    GROUP BY ?person
+  }
+
+  # 2) Le test correspondant à cette date et son outcome "Negative"
+  ?person covid:hasCovidTest ?test .
+  ?test activity:beginOf ?ti2 .
+  ?ti2  time:inXSDDate ?lastDate .
+  ?test covid:hasOutcomeTest "Negative"^^xsd:string .
+
+  # 3) Préparation des IRI stables
+  BIND(REPLACE(STR(?lastDate), "-", "") AS ?dateNum)
+
+  # Nom lisible personne (fallback si pas de "Person_")
+  BIND(
+    IF(CONTAINS(STR(?person), "Person_"),
+       STRAFTER(STR(?person), "Person_"),
+       REPLACE(STR(?person), "^.*[#/]", "")
+    ) AS ?name
+  )
+
+  # IRIs
+  BIND( IRI(CONCAT(STR(covid:), "Instant_",         ?dateNum)) AS ?instant )
+  BIND( IRI(CONCAT(STR(covid:), "State_", ?name, "_NonInfectedState_", ?dateNum)) AS ?newState )
+  BIND( IRI(CONCAT(STR(covid:), "Manifestation_", ?name, "_NonInfectedState_", ?dateNum)) AS ?manifestation )
+
+  # 4) Idempotence : ne rien recréer si déjà présent
+  FILTER NOT EXISTS { ?manifestation rdf:type covid:PersonHealthStateCovid }
+  FILTER NOT EXISTS { ?person covid:hasState ?newState }
+}
+;
+# (Optionnel) Si tu veux un seul "état courant" par personne,
+# supprime l'ancien lien hasState (ATTENTION: à utiliser dans
+# une seconde requête DELETE/INSERT ciblée si nécessaire)
+#
+# DELETE {
+#   ?person covid:hasState ?oldState .
+# }
+# WHERE {
+#   ?person covid:hasState ?oldState .
+#   ?oldState rdf:type ?oldType .
+#   FILTER(?oldState != ?newState)
+#   # tu peux restreindre plus finement ici (exclure NonInfectedState, etc.)
+# }

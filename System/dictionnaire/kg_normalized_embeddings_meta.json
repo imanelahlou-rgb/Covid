@@ -1,0 +1,10 @@
+{
+  "model_name": "multi-qa-MiniLM-L6-cos-v1",
+  "dictionary_path": "dictionnaire/kg_normalized.jsonl",
+  "dictionary_hash": "9ce42f20443bebc6cfe4a68b126393395e736b271287e6615bfea80ce7e1ce5b",
+  "total_dictionary_entries": 7867,
+  "total_text_rows": 208369,
+  "embedding_dimension": 384,
+  "created_at_utc": "2026-04-08T16:57:36Z",
+  "embedding_record_schema": "uri, text, original_text, source, embedding; optional type_hint (weak, for retrieval bucketing only; not final ontology)"
+}

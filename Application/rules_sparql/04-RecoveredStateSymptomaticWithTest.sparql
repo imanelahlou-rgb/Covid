@@ -1,0 +1,96 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX change:  <http://ontology.eil.utoronto.ca/icity/Change/>
+PREFIX person:  <http://ontology.eil.utoronto.ca/icity/Person/>
+PREFIX covid:   <http://ontology.eil.utoronto.ca/icity/COVID#>
+PREFIX time:    <http://www.w3.org/2006/time#>
+PREFIX codo:    <https://w3id.org/codo#>
+PREFIX household:<http://ontology.eil.utoronto.ca/icity/Household/>
+PREFIX activity:<http://ontology.eil.utoronto.ca/icity/Activity/>
+PREFIX icontact-owl:<http://ontology.eil.utoronto.ca/icontact.owl#>
+PREFIX iso21972:<http://ontology.eil.utoronto.ca/ISO21972/iso21972#>
+
+# ⚠️ On NE RETYPE PAS l'ancien état infecté.
+# On peut, si souhaité, supprimer les symptômes résiduels au moment du passage à Recovered.
+DELETE {
+  ?person codo:hasSymptom ?sym .
+}
+INSERT {
+  # --- 1) NOUVEL état "RecoveredStateSymptomaticWithTest" ---
+  ?newState rdf:type covid:RecoveredStateSymptomaticWithTest .
+
+  # --- 2) Lier la personne au NOUVEL état (on garde l’historique des anciens états) ---
+  ?person covid:hasState ?newState .
+
+  # --- 3) Nouvelle manifestation pointant vers le NOUVEL état ---
+  ?manifestation rdf:type covid:PersonHealthStateCovid ;
+                 covid:hasState ?newState ;
+                 change:manifestationOf ?personPD ;
+                 change:existsAt ?instant .
+
+  # --- 4) Instant (date du DERNIER test négatif) ---
+  ?instant rdf:type time:Instant ;
+           time:inXSDDate ?lastDate .
+}
+WHERE {
+  # A) La personne est actuellement dans un état infecté symptomatique (on NE le retype PAS)
+  ?person covid:hasState ?infectedState .
+  ?infectedState rdf:type covid:InfectedStateSymptomatic .
+
+  # B) Lier PersonPD pour la manifestation
+  ?person change:manifestationOf ?personPD .
+
+  # C) ≥ 3 symptômes (historique)
+  {
+    SELECT ?person (COUNT(?s) AS ?nbSym)
+    WHERE { ?person codo:hasSymptom ?s . }
+    GROUP BY ?person
+    HAVING (?nbSym >= 3)
+  }
+
+  # D) isFreeSymptom = true (fin de symptômes)
+  ?person covid:isFreeSymptom ?sf .
+  FILTER(LCASE(STR(?sf)) = "true")
+
+  # E) Dernière date de test (max)
+  {
+    SELECT ?person (MAX(?d) AS ?lastDate)
+    WHERE {
+      ?person covid:hasCovidTest ?t .
+      ?t activity:beginOf ?ti .
+      ?ti time:inXSDDate ?d .
+    }
+    GROUP BY ?person
+  }
+
+  # F) Vérifier que ce dernier test est bien NÉGATIF
+  ?person covid:hasCovidTest ?test .
+  ?test   activity:beginOf  ?ti2 .
+  ?ti2    time:inXSDDate    ?lastDate .
+  ?test   covid:hasOutcomeTest "Negative"^^xsd:string .
+
+  # G) (Optionnel) récupérer les symptômes à supprimer (DELETE ci-dessus)
+  OPTIONAL { ?person codo:hasSymptom ?sym . }
+
+  # H) Normaliser la date pour les IRIs (YYYY-MM-DD -> YYYYMMDD)
+  BIND(REPLACE(STR(?lastDate), "-", "") AS ?dateNum)
+
+  # I) Nom "lisible" de la personne (fallback si pas de "Person_")
+  BIND(
+    IF(CONTAINS(STR(?person), "Person_"),
+       STRAFTER(STR(?person), "Person_"),
+       REPLACE(STR(?person), "^.*[#/]", "")
+    ) AS ?name
+  )
+
+  # J) IRIs stables : Instant / State / Manifestation
+  BIND( IRI(CONCAT(STR(covid:), "Instant_", ?dateNum)) AS ?instant )
+  BIND( IRI(CONCAT(STR(covid:), "State_", ?name, "_RecoveredStateSymptomaticWithTest_", ?dateNum)) AS ?newState )
+  BIND( IRI(CONCAT(STR(covid:), "Manifestation_", ?name, "_RecoveredStateSymptomaticWithTest_", ?dateNum)) AS ?manifestation )
+
+  # K) Idempotence : ne pas recréer si déjà présent
+  FILTER NOT EXISTS { ?manifestation rdf:type covid:PersonHealthStateCovid }
+  FILTER NOT EXISTS { ?person covid:hasState ?newState }
+}

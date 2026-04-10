@@ -1,0 +1,13 @@
+{
+  "eval_path": "eval_set_1.jsonl",
+  "questions_processed": 20,
+  "questions_with_at_least_one_final_span": 20,
+  "avg_final_spans_per_question": 25.35,
+  "metrics_available": false,
+  "metrics_reason": "eval_set_1 does not provide explicit gold text spans",
+  "outputs": {
+    "jsonl": "outputs/span_extraction_rule_ernie_eval20.jsonl",
+    "summary": "outputs/span_extraction_rule_ernie_eval20_summary.json",
+    "report": "outputs/span_extraction_rule_ernie_eval20_report.md"
+  }
+}

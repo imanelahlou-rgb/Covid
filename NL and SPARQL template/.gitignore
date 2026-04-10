@@ -1,0 +1,16 @@
+# Generated datasets and pipeline outputs
+kgqa_dataset.jsonl
+kgqa_dataset*.jsonl
+selected_250.jsonl
+improved_kgqa_dataset.jsonl
+improved_kgqa_failures.jsonl
+report.json
+rejected.jsonl
+needs_rewrite.jsonl
+dataset/*.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
